@@ -1,0 +1,32 @@
+---
+import { whatsappHref } from '../config/site';
+interface Props { id: string; name: string; image: string; features: string[]; }
+const { id, name, image, features } = Astro.props;
+---
+<article class="card product">
+  <div class="product-img"><img src={image} alt={`${name}, illustration`} width="400" height="300" loading="lazy" decoding="async" /></div>
+  <div class="product-body">
+    <h3 class="card-title">{name}</h3>
+    <ul class="bullets">
+      {features.map((f) => <li>{f}</li>)}
+    </ul>
+    <div class="product-actions">
+      <a class="btn btn--secondary btn--sm" href={whatsappHref(`Price for ${name}`)} target="_blank" rel="noopener">
+        Ask for price<span class="visually-hidden">: {name} (opens WhatsApp)</span>
+      </a>
+      <button type="button" class="btn btn--primary btn--sm" data-enquiry-toggle data-id={id} data-name={name} aria-pressed="false">
+        <span data-label>Add to enquiry</span><span class="visually-hidden">: {name}</span>
+      </button>
+    </div>
+  </div>
+</article>
+<style>
+  .product { padding: 0; overflow: hidden; gap: 0; }
+  .product-img { background: var(--sand); }
+  .product-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+  .product-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .bullets { color: var(--muted); }
+  .product-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .product-actions .btn { white-space: normal; padding: 0 10px; }
+  .product-actions .btn[data-enquiry-toggle] { min-width: 0; }
+</style>

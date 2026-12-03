@@ -1,0 +1,285 @@
+{
+  "categories": [
+    {
+      "slug": "hosiery-intimates",
+      "name": "Hosiery & Intimates",
+      "description": "Shapewear, socks, thermals and wireless sets for innerwear and apparel stores.",
+      "products": [
+        {
+          "id": "shapewear",
+          "name": "Shapewear bundle",
+          "placeholderImage": "assets/products/hosiery-shapewear.svg",
+          "features": [
+            "Bundled shapewear pieces",
+            "Fabric: [composition]",
+            "Sizes: [size run]"
+          ]
+        },
+        {
+          "id": "sockbox",
+          "name": "Bamboo-blend sock gift box",
+          "placeholderImage": "assets/products/hosiery-sock-box.svg",
+          "features": [
+            "Bamboo-blend fabric",
+            "Gift-box packing",
+            "Pairs per box: [number]"
+          ]
+        },
+        {
+          "id": "thermal",
+          "name": "Merino thermal set",
+          "placeholderImage": "assets/products/hosiery-thermal.svg",
+          "features": [
+            "Merino thermals for winter",
+            "Composition: [merino %]",
+            "Sizes: [size run]"
+          ]
+        },
+        {
+          "id": "compression",
+          "name": "Compression travel socks",
+          "placeholderImage": "assets/products/hosiery-compression-socks.svg",
+          "features": [
+            "Compression fit",
+            "Made for travel",
+            "Sizes: [size run]"
+          ]
+        },
+        {
+          "id": "bra",
+          "name": "Wireless bra-and-brief set",
+          "placeholderImage": "assets/products/hosiery-bra-brief.svg",
+          "features": [
+            "Wire-free design",
+            "Matching bra and brief",
+            "Sizes: [size run]"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Fabric",
+          "text": "Fabric composition is checked against the product label before we list an item."
+        },
+        {
+          "title": "Size runs",
+          "text": "We confirm which sizes the supplier can replenish before we stock a style."
+        },
+        {
+          "title": "Pack composition",
+          "text": "Pieces, sizes and colours in each pack are stated before you order."
+        }
+      ]
+    },
+    {
+      "slug": "footwear",
+      "name": "Footwear",
+      "description": "Sneakers, leather casuals and comfort sandals for footwear stores.",
+      "products": [
+        {
+          "id": "running",
+          "name": "Knit running sneaker",
+          "placeholderImage": "assets/products/footwear-running.svg",
+          "features": [
+            "Knit upper",
+            "Sizes: [size run]",
+            "Colours: [options]"
+          ]
+        },
+        {
+          "id": "walking",
+          "name": "Memory-foam walking sneaker",
+          "placeholderImage": "assets/products/footwear-walking.svg",
+          "features": [
+            "Memory-foam cushioning",
+            "Sizes: [size run]",
+            "Colours: [options]"
+          ]
+        },
+        {
+          "id": "leather",
+          "name": "Men’s leather casual",
+          "placeholderImage": "assets/products/footwear-leather.svg",
+          "features": [
+            "Leather: [type]",
+            "Sizes: [size run]",
+            "Colours: [options]"
+          ]
+        },
+        {
+          "id": "sandal",
+          "name": "Orthotic comfort sandal",
+          "placeholderImage": "assets/products/footwear-sandal.svg",
+          "features": [
+            "Contoured footbed",
+            "Sizes: [size run]",
+            "Colours: [options]"
+          ]
+        },
+        {
+          "id": "platform",
+          "name": "Women’s platform sneaker",
+          "placeholderImage": "assets/products/footwear-platform.svg",
+          "features": [
+            "Platform sole",
+            "Sizes: [size run]",
+            "Colours: [options]"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Size curve",
+          "text": "The size mix in each lot is confirmed before you order, so you are not left with slow sizes."
+        },
+        {
+          "title": "BIS QCO",
+          "text": "Footwear we stock must meet the BIS Quality Control Orders that apply to it."
+        },
+        {
+          "title": "Comfort",
+          "text": "We look at cushioning, fit and finish on samples before listing a style."
+        }
+      ]
+    },
+    {
+      "slug": "mobile-accessories",
+      "name": "Mobile Accessories",
+      "description": "Chargers, power banks, audio and in-car adapters for accessory shops and repair counters. A short list that is refreshed often.",
+      "products": [
+        {
+          "id": "charger",
+          "name": "65W GaN fast charger",
+          "placeholderImage": "assets/products/mobile-charger.svg",
+          "features": [
+            "65W fast charging",
+            "Compact GaN design",
+            "BIS-registered"
+          ]
+        },
+        {
+          "id": "powerbank",
+          "name": "20,000mAh power bank",
+          "placeholderImage": "assets/products/mobile-powerbank.svg",
+          "features": [
+            "20,000mAh capacity",
+            "BIS-registered",
+            "Ports: [to confirm]"
+          ]
+        },
+        {
+          "id": "earbuds",
+          "name": "ANC earbuds",
+          "placeholderImage": "assets/products/mobile-earbuds.svg",
+          "features": [
+            "Active noise cancellation",
+            "Charging case",
+            "Warranty: [period]"
+          ]
+        },
+        {
+          "id": "station",
+          "name": "3-in-1 wireless charging station",
+          "placeholderImage": "assets/products/mobile-wireless-station.svg",
+          "features": [
+            "Charges three devices",
+            "One compact stand",
+            "Compatibility: [to confirm]"
+          ]
+        },
+        {
+          "id": "adapter",
+          "name": "CarPlay / Android Auto adapter",
+          "placeholderImage": "assets/products/mobile-car-adapter.svg",
+          "features": [
+            "Plug-in adapter",
+            "Check car compatibility first",
+            "Warranty: [period]"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "BIS registration",
+          "text": "Chargers and power banks must be BIS-registered. Registration numbers are shared with each product listing on request."
+        },
+        {
+          "title": "Charging safety",
+          "text": "We verify the BIS registration of every charger and power bank model and keep the supplier’s test reports on file."
+        },
+        {
+          "title": "Warranty",
+          "text": "Warranty is as per the manufacturer."
+        }
+      ]
+    },
+    {
+      "slug": "car-accessories",
+      "name": "Car Accessories",
+      "description": "Dash cams, jump-starters, tyre inflators and floor liners for auto-accessory shops and installers.",
+      "products": [
+        {
+          "id": "dashcam",
+          "name": "Dual-channel dash cam",
+          "placeholderImage": "assets/products/car-dash-cam.svg",
+          "features": [
+            "Two-channel recording",
+            "Resolution: [spec]",
+            "Warranty: as per manufacturer"
+          ]
+        },
+        {
+          "id": "jumpstart",
+          "name": "Jump-starter + compressor kit",
+          "placeholderImage": "assets/products/car-jump-starter.svg",
+          "features": [
+            "Jump-starter and compressor",
+            "Capacity: [rating]",
+            "Warranty: as per manufacturer"
+          ]
+        },
+        {
+          "id": "inflator",
+          "name": "Cordless tyre inflator",
+          "placeholderImage": "assets/products/car-tyre-inflator.svg",
+          "features": [
+            "Cordless use",
+            "Pressure range: [spec]",
+            "Warranty: as per manufacturer"
+          ]
+        },
+        {
+          "id": "liners",
+          "name": "Model-specific floor liners",
+          "placeholderImage": "assets/products/car-floor-liners.svg",
+          "features": [
+            "Cut for specific car models",
+            "Confirm model and year",
+            "Material: [type]"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Fitment",
+          "text": "Car model and year are confirmed before model-specific items are ordered."
+        },
+        {
+          "title": "Safety",
+          "text": "We review the supplier’s battery and electrical safety information before listing a product."
+        },
+        {
+          "title": "Installation",
+          "text": "We state what needs professional fitting, so shops and installers can plan."
+        }
+      ]
+    }
+  ],
+  "comingSoon": [
+    "Cosmetics",
+    "Ladies' Suits",
+    "Packaging",
+    "Utensils",
+    "LED Lighting"
+  ]
+}

@@ -1,0 +1,14 @@
+---
+import categories from '../data/categories.json';
+---
+<div class="coming">
+  <h3 class="coming-label">Coming soon</h3>
+  <ul role="list">
+    {categories.comingSoon.map((c) => <li class="chip">{c}</li>)}
+  </ul>
+</div>
+<style>
+  .coming { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--card-border); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .coming-label { font-family: var(--font-head); font-weight: 400; font-size: 15px; color: var(--gold-on-light); }
+  ul { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

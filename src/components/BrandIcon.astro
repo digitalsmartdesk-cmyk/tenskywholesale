@@ -1,0 +1,25 @@
+---
+/** The supplied square icon, unaltered, with its baked-in corners clipped as in the reference. */
+import { getImage } from 'astro:assets';
+import icon from '../assets/brand/tensky-icon.png';
+
+interface Props { size?: number; alt?: string; }
+const { size = 96, alt = '' } = Astro.props;
+const [a, b] = await Promise.all([
+  getImage({ src: icon, width: size, format: 'webp' }),
+  getImage({ src: icon, width: size * 2, format: 'webp' }),
+]);
+const png = await getImage({ src: icon, width: size * 2, format: 'png' });
+---
+<picture>
+  <source type="image/webp" srcset={`${a.src} 1x, ${b.src} 2x`} />
+  <img
+    src={png.src}
+    alt={alt}
+    width={size}
+    height={size}
+    loading="lazy"
+    decoding="async"
+    style={`width:${size}px;height:${size}px;clip-path:inset(4.4% 4.3% 5.1% 3.1% round 23%)`}
+  />
+</picture>

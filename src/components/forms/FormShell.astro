@@ -1,0 +1,48 @@
+---
+import Icon from '../Icon.astro';
+import type { FormId } from '../../lib/forms';
+
+interface Props {
+  id: FormId;
+  submitLabel: string;
+  successTitle: string;
+  successText: string;
+  resetLabel: string;
+  /** Keep the entered values when the user chooses to send again. */
+  keepOnReset?: boolean;
+  multipart?: boolean;
+  heading?: string;
+  class?: string;
+}
+const { id, submitLabel, successTitle, successText, resetLabel, keepOnReset = false, multipart = false, heading, class: className } = Astro.props;
+---
+<div class:list={['form-card', className]}>
+  <form
+    data-form={id}
+    action={`/api/forms/${id}`}
+    method="post"
+    enctype={multipart ? 'multipart/form-data' : undefined}
+    novalidate
+    aria-label={heading ?? submitLabel}
+  >
+    {heading && <h3 class="form-heading">{heading}</h3>}
+    <p class="form-summary" role="alert" data-summary hidden></p>
+    <slot name="before" />
+    <div class="form-grid">
+      <slot />
+    </div>
+    <!-- Spam protection: a field people never see, and the time the form was opened. -->
+    <div class="hp" aria-hidden="true">
+      <label for={`${id}-website`}>Leave this empty</label>
+      <input type="text" id={`${id}-website`} name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="_t" value="" />
+    <button type="submit" class="btn btn--primary btn--block">{submitLabel}</button>
+  </form>
+  <div class="form-success" role="status" data-form-success hidden>
+    <span class="success-icon"><Icon name="check" size={28} strokeWidth={2.4} /></span>
+    <h3 tabindex="-1" data-success-heading>{successTitle}</h3>
+    <p>{successText}</p>
+    <button type="button" class="btn btn--secondary" data-form-reset data-keep={keepOnReset ? 'true' : undefined}>{resetLabel}</button>
+  </div>
+</div>

@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import HeroTiles from '../components/HeroTiles.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Badges from '../components/Badges.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import ServiceMap from '../components/ServiceMap.astro';
+import data from '../data/categories.json';
+import { whyTiles, catalogueMessage } from '../data/content';
+import { whatsappHref } from '../config/site';
+
+const cats = data.categories;
+---
+<BaseLayout
+  title="TenSky Wholesale | Multi-category distributor for retailers in Delhi NCR"
+  description="Fresh products that sell, delivered in small lots on fair terms. Hosiery, footwear, mobile and car accessories for independent retailers across Delhi NCR and North India."
+>
+  <PageHero title="Fresh products that sell." size="hero" lead="TenSky Wholesale is a multi-category distributor for independent retailers across Delhi NCR and North India.">
+    <p slot="subtitle" class="hero-sub gold-text">Delivered in small lots, on fair terms.</p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/for-retailers#trade-account">Open a trade account</a>
+      <a class="btn btn--secondary" href={whatsappHref(catalogueMessage)} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} />Get the catalogue on WhatsApp
+      </a>
+    </Fragment>
+    <HeroTiles slot="art" eager tiles={cats.map((c) => ({ image: c.image, alt: '', caption: c.name }))} />
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="browse">
+    <div class="container">
+      <SectionHeading title="Browse by category" id="browse" />
+      <div class="grid grid--2">
+        {cats.map((c) => <div data-reveal><CategoryCard slug={c.slug} name={c.name} blurb={c.blurb} image={c.image} /></div>)}
+      </div>
+      <ComingSoon />
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="why">
+    <div class="container">
+      <SectionHeading title="Why retailers choose TenSky" id="why" />
+      <ul role="list" class="grid grid--5 why">
+        {whyTiles.map((t) => (
+          <li class="card" data-reveal>
+            <span class="icon-tile"><Icon name={t.icon} size={26} /></span>
+            <h3 class="card-title">{t.title}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="how">
+    <div class="container">
+      <SectionHeading title="How it works" id="how" />
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="kits">
+    <div class="container">
+      <div class="kits frame" data-reveal>
+        <span class="frame-b" aria-hidden="true"></span>
+        <div class="kits-copy">
+          <span class="rule" aria-hidden="true"></span>
+          <h2 class="title-section" id="kits">Starter kits</h2>
+          <p class="lead">Start with a ready-to-sell kit for your counter: best-selling products in sellable sizes, with a counter display.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/for-retailers#trade-account">Request a starter kit</a>
+          </div>
+          <a class="link-arrow" href="/for-retailers#starter-kits">See kits by category<Icon name="arrow" size={18} /></a>
+        </div>
+        <ul role="list" class="kits-art">
+          {cats.map((c) => <li><img src={c.image} alt="" width="400" height="300" loading="lazy" decoding="async" /></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" aria-labelledby="quality">
+    <div class="container">
+      <SectionHeading title="Quality & compliance" id="quality">
+        <a class="link-arrow" href="/quality">See what we check<Icon name="arrow" size={18} /></a>
+      </SectionHeading>
+      <Badges />
+      <p class="note">Illustrative badges, not official certification marks.</p>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="brands-title">
+    <div class="container">
+      <div class="brands frame" data-reveal>
+        <span class="frame-b" aria-hidden="true"></span>
+        <div class="brands-inner">
+          <div>
+            <p class="eyebrow gold-text">For brands & manufacturers</p>
+            <h2 class="title-section brands-title" id="brands-title">Grow in North India with a distributor that sells through, not just stocks.</h2>
+          </div>
+          <a class="btn btn--primary" href="/for-brands">Partner with us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="areas">
+    <div class="container">
+      <ServiceMap />
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="quotes">
+    <div class="container">
+      <SectionHeading title="From retailers" id="quotes" />
+      <ul role="list" class="grid grid--3">
+        {[1, 2, 3].map(() => (
+          <li class="placeholder-box quote">
+            <p>[Retailer quote placeholder]<br />[Shop type, market area]</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Stock what sells. Top up weekly. Pay on fair terms." />
+</BaseLayout>
+
+<style>
+  .hero-sub { font-size: 20px; line-height: 1.4; font-weight: 600; margin-top: -4px; }
+  @media (min-width: 1024px) { .hero-sub { font-size: 26px; } }
+  .why { margin: 0; }
+  .why .card { gap: 10px; }
+  .why .icon-tile { margin-bottom: 6px; }
+
+  .kits { padding: 0; }
+  .kits { display: grid; background: var(--white); border: 1px solid #EFD9A8; }
+  .kits-copy { padding: 32px 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .kits-art { margin: 0; padding: 24px; background: var(--tile); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .kits-art li { border-bottom: 3px solid #CFC9B5; }
+  .kits-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  @media (min-width: 1024px) {
+    .kits { grid-template-columns: 1fr 1fr; }
+    .kits-copy { padding: 56px; justify-content: center; }
+  }
+
+  .brands { padding: 0; }
+  .brands-inner { border: 1px solid #EFD9A8; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .eyebrow { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .brands-title { max-width: 30ch; }
+  @media (min-width: 1024px) {
+    .brands-inner { padding: 48px; flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+  .quote { min-height: 120px; }
+</style>

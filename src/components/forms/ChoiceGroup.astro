@@ -1,0 +1,27 @@
+---
+interface Option { value: string; label?: string; }
+interface Props {
+  form: string;
+  name: string;
+  legend: string;
+  type?: 'checkbox' | 'radio';
+  options: readonly (string | Option)[];
+  optional?: boolean;
+  columns?: 1 | 2 | 3;
+}
+const { form, name, legend, type = 'checkbox', options, optional = false, columns = 2 } = Astro.props;
+const id = `${form}-${name}`;
+const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : { value: o.value, label: o.label ?? o.value }));
+---
+<fieldset class="field field--wide choice" data-field={name} aria-describedby={`${id}-e`}>
+  <legend>{legend}{optional && <span class="opt"> (optional)</span>}</legend>
+  <div class:list={['choice-grid', `choice-grid--${columns}`]}>
+    {opts.map((o, i) => (
+      <label class="choice-tile" for={`${id}-${i}`}>
+        <input type={type} id={`${id}-${i}`} name={name} value={o.value} />
+        <span>{o.label}</span>
+      </label>
+    ))}
+  </div>
+  <p class="error" id={`${id}-e`} data-error hidden></p>
+</fieldset>

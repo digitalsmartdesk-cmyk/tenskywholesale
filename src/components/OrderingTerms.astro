@@ -1,0 +1,33 @@
+---
+/** "Ordering & terms" summary box used on category pages. */
+import Icon from './Icon.astro';
+import { tradeTerms } from '../data/content';
+---
+<div class="frame ordering on-dark" data-reveal>
+  <span class="frame-b" aria-hidden="true"></span>
+  <div class="ordering-inner">
+    <h2 class="title-section">Ordering & terms</h2>
+    <ul role="list" class="ordering-list">
+      {tradeTerms.map((t) => (
+        <li>
+          <span class="ordering-icon"><Icon name={t.icon} size={22} /></span>
+          <div><h3>{t.title}</h3><p>{t.text}</p></div>
+        </li>
+      ))}
+    </ul>
+    <a class="link-arrow" href="/for-retailers">See how it works for retailers<Icon name="arrow" size={18} /></a>
+  </div>
+</div>
+<style>
+  .ordering { padding: 0; }
+  .ordering-inner { background: var(--panel); padding: 32px 24px; display: flex; flex-direction: column; gap: 24px; }
+  .ordering-list { margin: 0; display: grid; gap: 18px; }
+  .ordering-list li { display: flex; gap: 14px; }
+  .ordering-icon { color: var(--gold-on-dark); padding-top: 2px; }
+  h3 { font-size: 17px; font-weight: 700; }
+  p { color: var(--muted-on-dark); }
+  @media (min-width: 900px) {
+    .ordering-inner { padding: 40px 48px; }
+    .ordering-list { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  }
+</style>

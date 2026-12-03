@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/forms/FormShell.astro';
+import Field from '../components/forms/Field.astro';
+import Consent from '../components/forms/Consent.astro';
+import { whoOptions } from '../lib/forms';
+import { site, whatsappHref, telHref, mailHref } from '../config/site';
+import type { IconName } from '../components/icons';
+
+const c = site.contact;
+const cards: { icon: IconName; title: string; value: string; href: string; action: string; external?: boolean }[] = [
+  { icon: 'whatsapp', title: 'WhatsApp', value: c.whatsapp, href: whatsappHref(), action: 'Message us on WhatsApp', external: true },
+  { icon: 'call', title: 'Phone', value: c.phone, href: telHref(), action: 'Call us' },
+  { icon: 'mail', title: 'Email', value: c.email, href: mailHref(), action: 'Send an email' },
+];
+const F = 'contact';
+---
+<BaseLayout
+  title="Contact"
+  description="WhatsApp, call or email TenSky Wholesale, or leave your details in the form. Warehouse in Delhi NCR."
+>
+  <PageHero title="Contact us" crumbs={[{ label: 'Contact' }]} lead="WhatsApp, call or email us, or leave your details in the form.">
+    <div slot="art" class="frame quick-frame">
+      <span class="frame-b" aria-hidden="true"></span>
+      <ul role="list" class="quick">
+        <li><Icon name="whatsapp" size={22} />WhatsApp: {c.whatsapp}</li>
+        <li><Icon name="call" size={22} />Phone: {c.phone}</li>
+        <li><Icon name="mail" size={22} />Email: {c.email}</li>
+      </ul>
+    </div>
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="reach">
+    <div class="container">
+      <SectionHeading title="Reach us" id="reach" />
+      <ul role="list" class="grid grid--3">
+        {cards.map((card) => (
+          <li class="card" data-reveal>
+            <span class="icon-tile"><Icon name={card.icon} size={24} /></span>
+            <h3 class="card-title">{card.title}</h3>
+            <p>{card.value}</p>
+            <a class="btn btn--secondary btn--block reach-btn" href={card.href} target={card.external ? '_blank' : undefined} rel={card.external ? 'noopener' : undefined}>{card.action}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="visit">
+    <div class="container">
+      <SectionHeading title="Visit and hours" id="visit" />
+      <div class="grid grid--2">
+        <div class="card card--flat">
+          <h3 class="card-title">Warehouse</h3>
+          <address>{c.address}</address>
+          <p>Please message us before you visit.</p>
+        </div>
+        <div class="card card--flat">
+          <h3 class="card-title">Business hours</h3>
+          <dl class="hours">
+            {site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="enquiry-form" aria-labelledby="send">
+    <div class="container form-section">
+      <div class="form-intro">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="title-section" id="send">Send an enquiry</h2>
+        <p class="lead">Tell us who you are and what you need. We will get back to you.</p>
+      </div>
+      <FormShell
+        id={F}
+        submitLabel="Send enquiry"
+        successTitle="Enquiry sent"
+        successText="Thanks. We have your message and will reply on WhatsApp or by phone."
+        resetLabel="Send another"
+      >
+        <Field form={F} name="name" label="Your name" autocomplete="name" />
+        <Field form={F} name="business" label="Shop or company" optional autocomplete="organization" />
+        <Field form={F} name="mobile" label="Mobile (WhatsApp)" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" />
+        <Field form={F} name="who" label="I am a" as="select" options={whoOptions} />
+        <Field form={F} name="message" label="Message" as="textarea" wide />
+        <Consent form={F} text="I agree that TenSky Wholesale may contact me about this enquiry." />
+      </FormShell>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quick-frame { max-width: 600px; margin-left: auto; }
+  .quick { margin: 0; background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow-wrap: anywhere; }
+  .quick li { display: flex; align-items: center; gap: 14px; }
+  .quick :global(svg) { color: var(--gold-on-dark); }
+  @media (min-width: 1024px) { .quick { padding: 32px 40px; } }
+  .reach-btn { margin-top: auto; }
+  address { font-style: normal; }
+  .hours { margin: 0; display: flex; flex-direction: column; }
+  .hours div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--card-border); }
+  .hours dt { font-weight: 600; }
+  .hours dd { margin: 0; color: var(--muted); text-align: right; }
+</style>

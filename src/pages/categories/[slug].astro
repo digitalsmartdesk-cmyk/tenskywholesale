@@ -1,0 +1,103 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import HeroTiles from '../../components/HeroTiles.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import OrderingTerms from '../../components/OrderingTerms.astro';
+import EnquiryPanel from '../../components/EnquiryPanel.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import data from '../../data/categories.json';
+import type { IconName } from '../../components/icons';
+import { whatsappHref } from '../../config/site';
+
+export const getStaticPaths = (() =>
+  data.categories.map((category) => ({ params: { slug: category.slug }, props: { category } }))) satisfies GetStaticPaths;
+
+const { category } = Astro.props;
+const lower = category.title.toLowerCase();
+const catalogueText = `Hello TenSky, please send me your ${lower} catalogue.`;
+const checkIcons: IconName[] = ['compliance', 'bolt', 'award'];
+const checkIconsBySlug: Record<string, IconName[]> = {
+  'mobile-accessories': ['compliance', 'bolt', 'award'],
+  footwear: ['categories', 'compliance', 'shoe'],
+  'hosiery-intimates': ['curated', 'categories', 'list'],
+  'car-accessories': ['check', 'compliance', 'list'],
+};
+const icons = checkIconsBySlug[category.slug] ?? checkIcons;
+---
+<BaseLayout title={category.name} description={`${category.description} No public prices: ask for prices on WhatsApp or add products to your enquiry list.`}>
+  <PageHero
+    title={category.title}
+    crumbs={[{ href: '/categories', label: 'Categories' }, { label: category.name }]}
+    lead={category.description}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/for-retailers#trade-account">Open a trade account</a>
+      <a class="btn btn--secondary" href={whatsappHref(catalogueText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />Get the catalogue on WhatsApp</a>
+    </Fragment>
+    <HeroTiles slot="art" eager tiles={category.products.slice(0, 4).map((p) => ({ image: p.image, alt: '' }))} />
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="products">
+    <div class="container">
+      <SectionHeading title="Featured products" id="products" />
+      <ul role="list" class="grid grid--3 products">
+        {category.products.map((p) => (
+          <li data-reveal><ProductCard id={`${category.slug}:${p.id}`} name={p.name} image={p.image} features={p.features} /></li>
+        ))}
+        <li class="kit frame on-dark" data-reveal>
+          <span class="frame-b" aria-hidden="true"></span>
+          <div class="kit-inner">
+            <h3 class="title-sm">{category.title} starter kit</h3>
+            <p>Best-selling products in sellable sizes, with a counter display.</p>
+            <a class="btn btn--primary" href={`/for-retailers?pick=${encodeURIComponent(category.name)}#trade-account`}>Request a starter kit</a>
+          </div>
+        </li>
+      </ul>
+      <p class="note">Prices are shared with retailers on enquiry.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="checks">
+    <div class="container">
+      <SectionHeading title="What we check before we stock it" id="checks" />
+      <ul role="list" class="grid grid--3">
+        {category.checks.map((c, i) => (
+          <li class="card" data-reveal>
+            <span class="icon-tile"><Icon name={icons[i]} size={26} /></span>
+            <h3 class="card-title">{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container"><OrderingTerms /></div>
+  </section>
+
+  <EnquiryPanel />
+
+  <CtaBand
+    title="Stock your counter without overbuying"
+    text={`Ask for the ${lower} catalogue, or open a trade account.`}
+    whatsappLabel="Get the catalogue on WhatsApp"
+    whatsappText={catalogueText}
+  />
+</BaseLayout>
+
+<style>
+  .products { margin: 0; }
+  .products > li { display: flex; }
+  .products > li > :global(*) { flex: 1; }
+  .kit { padding: 0; min-height: 280px; }
+  .kit-inner {
+    background: var(--panel); height: 100%; padding: 40px 28px; display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start; gap: 16px;
+  }
+  .kit-inner p { color: var(--muted-on-dark); }
+</style>

@@ -1,0 +1,60 @@
+---
+/**
+ * The supplied horizontal logo, unaltered. The PNG has a dark background baked
+ * in, so (as in the reference) it is cropped and feathered with CSS and only
+ * ever sits on the dark header or footer. Resized copies are generated at
+ * build time; artwork and proportions are unchanged.
+ */
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/tensky-logo-horizontal.png';
+
+interface Props {
+  /** Visible width of the cropped logo box, in CSS pixels. */
+  width: number;
+  class?: string;
+}
+const { width, class: className } = Astro.props;
+
+// Ratios measured from the reference markup (267 x 76 box, 279.8 x 93.3 image at -7.7px).
+const boxH = Math.round(width * (76 / 267));
+const imgW = width * (279.8 / 267);
+const imgH = imgW / (logo.width / logo.height);
+const offset = width * (7.7 / 267);
+
+const w1 = Math.round(imgW);
+const [webp1, webp2, png2] = await Promise.all([
+  getImage({ src: logo, width: w1, format: 'webp' }),
+  getImage({ src: logo, width: w1 * 2, format: 'webp' }),
+  getImage({ src: logo, width: w1 * 2, format: 'png' }),
+]);
+---
+<a href="/" class:list={['logo', className]} style={`width:${width}px;height:${boxH}px`}>
+  <span class="logo-inner">
+    <picture>
+      <source type="image/webp" srcset={`${webp1.src} 1x, ${webp2.src} 2x`} />
+      <img
+        src={png2.src}
+        alt="TenSky Wholesale, multi-category distribution"
+        width={w1}
+        height={Math.round(imgH)}
+        style={`width:${imgW.toFixed(1)}px;height:${imgH.toFixed(1)}px;left:${(-offset).toFixed(1)}px;top:${(-offset).toFixed(1)}px`}
+        decoding="async"
+      />
+    </picture>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: block; flex: none; position: relative; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .logo:focus-visible { outline-offset: 4px; -webkit-mask-image: none; mask-image: none; }
+  .logo-inner {
+    display: block; position: absolute; inset: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+  }
+  img { position: absolute; max-width: none; }
+</style>

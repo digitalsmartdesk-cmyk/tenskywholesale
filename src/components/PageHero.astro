@@ -1,0 +1,43 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Swoosh from './Swoosh.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: { href?: string; label: string }[];
+  /** Home hero uses the larger type size. */
+  size?: 'hero' | 'page';
+}
+const { title, lead, crumbs, size = 'page' } = Astro.props;
+const hasArt = Astro.slots.has('art');
+---
+<section class="hero section--dark on-dark">
+  <div class:list={['container', 'hero-grid', { 'hero-grid--art': hasArt }]}>
+    <div class="hero-copy">
+      {crumbs && <Breadcrumbs items={crumbs} />}
+      <span class="rule rule--wide" aria-hidden="true"></span>
+      <h1 class={size === 'hero' ? 'title-hero' : 'title-page'}>
+        <Fragment set:html={title} />
+      </h1>
+      <slot name="subtitle" />
+      {lead && <p class="lead">{lead}</p>}
+      <div class="btn-row"><slot name="actions" /></div>
+    </div>
+    {hasArt && <div class="hero-art"><slot name="art" /></div>}
+  </div>
+  <Swoosh />
+</section>
+<style>
+  .hero { position: relative; padding: 40px 0 64px; overflow: hidden; }
+  .hero-grid { display: grid; gap: 36px; align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: 18px; }
+  .hero-copy :global(.crumbs) { margin-bottom: 4px; }
+  .hero-copy .lead { color: var(--muted-on-dark); }
+  .btn-row { margin-top: 8px; }
+  @media (min-width: 1024px) {
+    .hero { padding: 72px 0 104px; }
+    .hero-grid--art { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+    .hero-copy { gap: 22px; }
+  }
+</style>

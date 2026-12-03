@@ -1,0 +1,27 @@
+---
+/** Generic hexagon badges. Illustrative only, not official certification marks. */
+import Icon from './Icon.astro';
+import { badges } from '../data/content';
+---
+<ul role="list" class="grid grid--3 badges">
+  {badges.map((b) => (
+    <li class="card card--dark badge" data-reveal>
+      <span class="hex" aria-hidden="true">
+        <svg width="64" height="72" viewBox="0 0 64 72" fill="none"><path d="M32 2L61 18V54L32 70L3 54V18Z" stroke="#D99A26" stroke-width="1.5"/><path d="M32 9L55 22V50L32 63L9 50V22Z" stroke="#D99A26" stroke-opacity=".4"/></svg>
+        <span class="hex-icon"><Icon name={b.icon} size={26} /></span>
+      </span>
+      <div>
+        <h3 class="badge-title">{b.title}</h3>
+        <p>{b.text}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .badges { margin: 0; }
+  .badge { flex-direction: row; align-items: center; gap: 18px; }
+  .hex { position: relative; width: 64px; height: 72px; flex: none; color: var(--gold-on-dark); }
+  .hex svg { position: absolute; inset: 0; }
+  .hex-icon { position: absolute; inset: 0; display: grid; place-items: center; }
+  .badge-title { font-size: 17px; font-weight: 700; }
+</style>

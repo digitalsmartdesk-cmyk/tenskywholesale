@@ -1,0 +1,173 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/content';
+import { site, whatsappHref } from '../config/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="site-header on-dark" data-header>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-text">{site.topBarText}</span>
+      <div class="topbar-tools">
+        <a href="/categories#enquiry" class="enquiry-link" data-enquiry-link>
+          <Icon name="list" size={16} />
+          <span>Enquiry list (<span data-enquiry-count>0</span>)</span>
+        </a>
+        <div class="lang" role="group" aria-label="Language" data-lang>
+          <button type="button" aria-pressed="true" data-lang-btn="en">EN</button>
+          <span aria-hidden="true" class="lang-sep">|</span>
+          <button type="button" aria-pressed="false" data-lang-btn="hi" lang="hi">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mainbar">
+    <div class="container mainbar-inner">
+      <Logo width={267} class="logo-lg" />
+      <Logo width={175} class="logo-sm" />
+
+      <nav aria-label="Main" class="nav-desktop">
+        <ul role="list">
+          {nav.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="actions-desktop">
+        <a class="btn btn--primary btn--sm" href="/for-retailers#trade-account">Open a trade account</a>
+        <a class="btn btn--secondary btn--sm" href={whatsappHref()} target="_blank" rel="noopener" data-wa>
+          <Icon name="whatsapp" size={20} />WhatsApp us
+        </a>
+      </div>
+
+      <div class="tools-mobile">
+        <div class="lang lang--mobile" role="group" aria-label="Language" data-lang>
+          <button type="button" aria-pressed="true" data-lang-btn="en">EN</button>
+          <span aria-hidden="true" class="lang-sep">|</span>
+          <button type="button" aria-pressed="false" data-lang-btn="hi" lang="hi">हिंदी</button>
+        </div>
+        <button
+          type="button"
+          class="menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-btn
+        >
+          <span class="menu-icon-open"><Icon name="menu" size={24} /></span>
+          <span class="menu-icon-close" hidden><Icon name="close" size={24} /></span>
+          <span class="visually-hidden">Menu</span>
+          <span class="menu-count" data-enquiry-badge hidden><span data-enquiry-count>0</span><span class="visually-hidden"> items in enquiry list</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lang-notice" role="status" data-lang-notice hidden>
+    <div class="container lang-notice-inner">
+      <p><span lang="hi">{site.hindiNotice.hi}</span> {site.hindiNotice.en}</p>
+      <button type="button" class="lang-notice-close" data-lang-notice-close>
+        <Icon name="close" size={20} /><span class="visually-hidden">Dismiss</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" data-menu hidden>
+    <nav aria-label="Main" class="container">
+      <ul role="list" class="mobile-nav">
+        <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li>
+          <a href="/categories#enquiry" data-enquiry-link>
+            Enquiry list (<span data-enquiry-count>0</span>)
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-menu-actions">
+        <a class="btn btn--primary btn--block" href="/for-retailers#trade-account">Open a trade account</a>
+        <a class="btn btn--secondary btn--block" href={whatsappHref()} target="_blank" rel="noopener" data-wa>
+          <Icon name="whatsapp" size={20} />WhatsApp us
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--logo-ink); border-bottom: 1px solid var(--gold-line);
+    position: relative; z-index: 40;
+  }
+  .topbar { display: none; height: 40px; border-bottom: 1px solid rgba(244, 241, 234, .1); }
+  .topbar-inner { height: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted-on-dark-2); }
+  .topbar-tools { display: flex; align-items: center; gap: 24px; }
+  .enquiry-link { display: inline-flex; align-items: center; gap: 8px; color: var(--warm-white) !important; text-decoration: none; min-height: 40px; }
+  .enquiry-link:hover { text-decoration: underline; }
+
+  .lang { display: flex; align-items: center; border: 1px solid rgba(244, 241, 234, .25); border-radius: 6px; flex: none; }
+  .lang button {
+    min-height: 32px; padding: 0 10px; border: 0; background: transparent; cursor: pointer;
+    font-size: 14px; color: var(--warm-white);
+  }
+  .lang button[aria-pressed="true"] { color: var(--gold-on-dark); font-weight: 700; }
+  .lang button[lang="hi"] { font-family: var(--font-hindi); }
+  .lang-sep { color: #5D6772; }
+  .lang--mobile button { min-height: 40px; font-size: 15px; }
+
+  .mainbar .container { padding: 0 12px; }
+  .mainbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  :global(.logo-lg), .nav-desktop, .actions-desktop { display: none !important; }
+  .tools-mobile { display: flex; align-items: center; gap: 8px; }
+
+  .menu-btn {
+    position: relative; display: grid; place-items: center; width: 48px; height: 48px;
+    border: 1px solid rgba(244, 241, 234, .25); border-radius: 6px; background: transparent; color: var(--warm-white); cursor: pointer;
+  }
+  .menu-count {
+    position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+    background: var(--gold-on-dark); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 22px; text-align: center;
+  }
+
+  .mobile-menu { border-top: 1px solid var(--line-on-dark); padding: 8px 0 24px; max-height: calc(100vh - 72px); overflow-y: auto; }
+  .mobile-nav { margin: 0; }
+  .mobile-nav a {
+    display: flex; align-items: center; min-height: 52px; color: var(--warm-white) !important; text-decoration: none;
+    font-size: 17px; font-weight: 500; border-bottom: 1px solid var(--line-on-dark);
+  }
+  .mobile-nav a[aria-current="page"] { color: var(--gold-on-dark) !important; }
+  .mobile-menu-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+
+  .lang-notice { background: var(--panel); border-top: 1px solid var(--line-on-dark); }
+  .lang-notice-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+  .lang-notice p { font-size: 16px; }
+  .lang-notice-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--warm-white); cursor: pointer; }
+
+  @media (min-width: 400px) {
+    .tools-mobile { gap: 10px; }
+  }
+
+  @media (min-width: 1200px) {
+    .topbar { display: block; }
+    .mainbar .container { padding: 0 var(--gutter); }
+    .mainbar-inner { min-height: 103px; gap: 20px; }
+    :global(.logo-sm), .tools-mobile, .mobile-menu { display: none !important; }
+    :global(.logo-lg) { display: block !important; }
+    .nav-desktop { display: block !important; }
+    .actions-desktop { display: flex !important; gap: 12px; }
+    .nav-desktop ul { display: flex; gap: 20px; margin: 0; }
+    .nav-desktop a {
+      position: relative; display: inline-flex; align-items: center; min-height: 44px;
+      color: var(--warm-white); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap;
+    }
+    .nav-desktop a:hover { color: var(--gold-on-dark); }
+    .nav-desktop a[aria-current="page"]::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--gold-gradient);
+    }
+  }
+</style>

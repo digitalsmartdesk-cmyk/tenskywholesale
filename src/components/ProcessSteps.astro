@@ -1,0 +1,31 @@
+---
+import { steps } from '../data/content';
+interface Props { detailed?: boolean; }
+const { detailed = false } = Astro.props;
+---
+<ol class="steps grid grid--4" role="list">
+  {steps.map((s, i) => (
+    <li class="step" data-reveal>
+      <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3 class="card-title"><span class="visually-hidden">Step {i + 1}: </span>{s.title}</h3>
+      {detailed ? (
+        <dl>
+          <div><dt>You</dt><dd>{s.you}</dd></div>
+          <div><dt>We</dt><dd>{s.we}</dd></div>
+        </dl>
+      ) : (
+        <p>{s.summary}</p>
+      )}
+    </li>
+  ))}
+</ol>
+<style>
+  .steps { margin: 0; padding: 0; list-style: none; }
+  .step { background: var(--sand); border-top: 2px solid var(--gold-frame); padding: 24px 22px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .step-num { font-family: var(--font-head); font-size: 28px; line-height: 1.2; color: var(--gold-on-light); }
+  .step p, dd { color: var(--muted); }
+  dl { margin: 6px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  dl div + div { border-top: 1px solid var(--card-border); padding-top: 12px; }
+  dt { font-weight: 700; font-size: 15px; }
+  dd { margin: 0; }
+</style>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappHref } from '../config/site';
+---
+<BaseLayout title="Page not found" description="This page does not exist." index={false}>
+  <PageHero title="Page not found" lead="The page you asked for is not here. It may have moved, or the link may be wrong.">
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/">Go to the home page</a>
+      <a class="btn btn--secondary" href={whatsappHref()} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp us</a>
+    </Fragment>
+  </PageHero>
+  <section class="section section--white">
+    <div class="container">
+      <h2 class="title-section">Looking for products?</h2>
+      <p class="lead" style="margin-top:12px"><a href="/categories">Browse our categories</a> or <a href="/contact">contact us</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

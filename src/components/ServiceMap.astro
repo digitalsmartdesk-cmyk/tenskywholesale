@@ -1,0 +1,44 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { serviceAreas } from '../data/content';
+---
+<div class="areas">
+  <div>
+    <SectionHeading title="Where we deliver" id="areas" />
+    <ul role="list" class="area-list">
+      {serviceAreas.map((a) => (
+        <li class:list={['area', `area--${a.status}`]}>
+          <span class="dot" aria-hidden="true"></span>
+          <div><span class="area-status">{a.label}</span><span class="area-name">{a.name}</span></div>
+        </li>
+      ))}
+    </ul>
+    <p class="muted map-note">Stylised map, not to scale. Ask us if we serve your market.</p>
+  </div>
+  <svg viewBox="0 0 600 420" role="img" aria-label="Stylised map: Delhi NCR served now, Haryana to the west and western Uttar Pradesh to the east coming next" class="map">
+    <path d="M40 130 L120 56 L232 40 L262 96 L222 150 L208 238 L262 292 L220 366 L112 352 L62 276 L88 222 Z" fill="#FFFFFF" stroke="#0A6B7A" stroke-width="1.5" stroke-dasharray="7 6" />
+    <path d="M338 46 L452 66 L560 150 L536 232 L566 320 L462 378 L350 346 L388 276 L396 168 L346 108 Z" fill="#FFFFFF" stroke="#0A6B7A" stroke-width="1.5" stroke-dasharray="7 6" />
+    <path d="M262 96 L346 108 L396 168 L388 276 L350 346 L262 292 L208 238 L222 150 Z" fill="#EDAE30" stroke="#FCE38A" stroke-width="2" />
+    <circle cx="302" cy="190" r="7" fill="#0B0F14" />
+    <circle cx="302" cy="190" r="15" fill="none" stroke="#0B0F14" stroke-width="2" />
+    <g font-family="Inter,sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+      <text x="302" y="238" fill="#0B0F14">Delhi NCR</text>
+      <text x="136" y="196" fill="#151A21">Haryana</text>
+      <text x="472" y="206" fill="#151A21">Western UP</text>
+    </g>
+  </svg>
+</div>
+<style>
+  .areas { display: grid; gap: 32px; align-items: center; }
+  .area-list { margin: 0; max-width: 420px; }
+  .area { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--card-border); }
+  .area div { display: flex; flex-direction: column; }
+  .area-status { font-size: 15px; font-weight: 700; color: var(--teal-on-light); }
+  .area--now .area-status { color: var(--gold-on-light); }
+  .area-name { font-weight: 700; font-size: 17px; }
+  .dot { width: 14px; height: 14px; flex: none; border: 1.5px dashed var(--teal-on-light); }
+  .area--now .dot { background: #EDAE30; border: 0; }
+  .map-note { margin-top: 18px; }
+  .map { width: 100%; height: auto; max-width: 560px; justify-self: center; }
+  @media (min-width: 1024px) { .areas { grid-template-columns: 1fr 1.2fr; gap: 64px; } }
+</style>

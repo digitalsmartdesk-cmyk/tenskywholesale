@@ -1,0 +1,45 @@
+:root {
+  /* surfaces */
+  --ink: #0B0F14;          /* dark sections, text on gold */
+  --logo-ink: #03080D;     /* header and footer; matches the logo file's background */
+  --panel: #131922;        /* cards on dark */
+  --warm-white: #F4F1EA;   /* text on ink */
+  --sand: #F7F5F0;
+  --white: #FFFFFF;
+
+  /* accents */
+  --gold-gradient: linear-gradient(135deg, #FCE38A 0%, #EDAE30 55%, #BA7209 100%); /* sampled from the logo */
+  --gold-on-dark: #EDC15A;
+  --gold-on-light: #7A5409;
+  --gold-frame: #D99A26;
+  --teal: #0BC8E0;         /* on dark */
+  --teal-on-light: #0A6B7A;
+
+  /* text and lines */
+  --text: #151A21;
+  --muted: #4A5360;
+  --muted-on-dark: #B9C0C9;
+  --muted-on-dark-2: #9AA3AE;
+  --card-border: #DEDAD1;
+  --field-border: #7C858F;
+  --error: #B3261E;
+  --success: #1E6B45;
+
+  /* type */
+  --font-head: "Michroma", sans-serif;   /* short headings only */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-hindi: "Noto Sans Devanagari", sans-serif;
+  --hero: 44px;        --hero-mobile: 28px;        /* line-height 1.3 */
+  --page-title: 40px;  --page-title-mobile: 26px;
+  --section: 30px;     --section-mobile: 21px;     /* line-height 1.4 */
+  --card-title: 19px;  /* weight 700 */
+  --lead: 18px;        --lead-mobile: 16px;
+  --body: 16px;        /* line-height 1.6 */
+  --label: 15px;       /* weight 600 */
+
+  /* layout */
+  --container: 1344px;
+  --focus: 3px solid #0BC8E0;
+  --card-hover: 0 0 0 1px #D99A26;
+}
+body { font-variant-numeric: tabular-nums; }

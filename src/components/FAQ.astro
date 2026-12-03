@@ -1,0 +1,25 @@
+---
+import { faqs } from '../data/content';
+---
+<div class="faq">
+  {faqs.map((f, i) => (
+    <details class="faq-item" open={i === 0}>
+      <summary><span>{f.q}</span><span class="sign" aria-hidden="true"></span></summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { display: flex; flex-direction: column; gap: 10px; max-width: 880px; }
+  .faq-item { background: var(--white); border: 1px solid var(--card-border); border-radius: var(--radius); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    min-height: 56px; padding: 12px 20px; font-weight: 700; font-size: 17px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .sign { position: relative; width: 14px; height: 14px; flex: none; }
+  .sign::before, .sign::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--gold-on-light); }
+  .sign::after { transform: rotate(90deg); }
+  details[open] .sign::after { display: none; }
+  details p { padding: 0 20px 18px; color: var(--muted); }
+</style>

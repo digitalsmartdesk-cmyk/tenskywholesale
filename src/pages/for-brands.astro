@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/forms/FormShell.astro';
+import Field from '../components/forms/Field.astro';
+import ChoiceGroup from '../components/forms/ChoiceGroup.astro';
+import Consent from '../components/forms/Consent.astro';
+import { brandCategories, bisOptions } from '../lib/forms';
+import { site, whatsappHref, mailHref, telHref, isPlaceholder } from '../config/site';
+import type { IconName } from '../components/icons';
+
+const gets: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'curated', title: 'Focused range', text: 'A small range means your product gets attention instead of a line in a long catalogue.' },
+  { icon: 'categories', title: 'Retailer coverage in North India', text: 'Independent retailers across Delhi NCR first, then wider North India.' },
+  { icon: 'topups', title: 'Disciplined sell-through', text: 'Small lots and regular top-ups, so we can see what moves and what does not.' },
+  { icon: 'compliance', title: 'Clear compliance process', text: 'We say up front which registrations and documents we need.' },
+  { icon: 'credit', title: 'Fast, clean payments', text: 'Agreed terms, written down, paid without chasing.' },
+];
+const looks: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'compliance', title: 'Compliant products', text: 'BIS registration or QCO compliance where it applies, with documents we can verify.' },
+  { icon: 'topups', title: 'Reliable supply', text: 'Stock you can replenish in small, regular lots.' },
+  { icon: 'credit', title: 'Fair credit terms', text: 'Terms that work for you, for us and for the retailer.' },
+  { icon: 'award', title: 'Exchange and defect policies', text: 'A clear route for defects and, where possible, slow sizes and colours.' },
+  { icon: 'categories', title: 'OEM / private-label room', text: 'Openness to developing private-label ranges with us over time.' },
+];
+const F = 'partnership';
+const c = site.contact;
+---
+<BaseLayout
+  title="For Brands & Manufacturers"
+  description="Grow in North India with a distributor that sells through, not just stocks. Send TenSky Wholesale a partnership or supply enquiry."
+>
+  <PageHero
+    title="Partner with us"
+    crumbs={[{ label: 'For Brands & Manufacturers' }]}
+    lead="Grow in North India with a distributor that sells through, not just stocks."
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="#partnership">Send a partnership enquiry</a>
+      <a class="btn btn--secondary" href={whatsappHref()} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp us</a>
+    </Fragment>
+    <div slot="art" class="frame who-frame">
+      <span class="frame-b" aria-hidden="true"></span>
+      <div class="who">
+        <h2 class="who-title gold-text">Who should write to us</h2>
+        <ul class="bullets">
+          <li>National brands</li>
+          <li>Regional manufacturers, such as in Tiruppur</li>
+          <li>OEM and private-label makers</li>
+        </ul>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="gets">
+    <div class="container">
+      <SectionHeading title="What you get with TenSky" id="gets" />
+      <ul role="list" class="grid grid--5">
+        {gets.map((g) => (
+          <li class="card" data-reveal>
+            <span class="icon-tile"><Icon name={g.icon} size={26} /></span>
+            <h3 class="card-title">{g.title}</h3>
+            <p>{g.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="looks">
+    <div class="container">
+      <SectionHeading title="What we look for" id="looks" />
+      <ul role="list" class="looks">
+        {looks.map((l) => (
+          <li data-reveal>
+            <span class="looks-icon"><Icon name={l.icon} size={22} /></span>
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" id="partnership" aria-labelledby="partnership-title">
+    <div class="container form-section">
+      <div class="form-intro">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="title-section" id="partnership-title">Partnership enquiry</h2>
+        <p class="lead">Tell us about your products and how you supply. Certificates can follow later.</p>
+        <ul class="bullets muted">
+          <li>{isPlaceholder(c.email) ? c.email : <a href={mailHref()}>{c.email}</a>} for catalogues and certificates</li>
+          <li>{isPlaceholder(c.phone) ? c.phone : <a href={telHref()}>{c.phone}</a>} for a direct conversation</li>
+        </ul>
+      </div>
+      <FormShell
+        id={F}
+        multipart
+        submitLabel="Send partnership enquiry"
+        successTitle="Enquiry received"
+        successText="Thanks. We will review your products and compliance details and get back to you."
+        resetLabel="Send another"
+      >
+        <Field form={F} name="company" label="Company" autocomplete="organization" />
+        <Field form={F} name="person" label="Contact person" autocomplete="name" />
+        <Field form={F} name="role" label="Role" autocomplete="organization-title" />
+        <Field form={F} name="phone" label="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" />
+        <Field form={F} name="email" label="Email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" />
+        <Field form={F} name="credit" label="Typical credit days offered" optional inputmode="numeric" maxlength={3} placeholder="Number of days" />
+        <ChoiceGroup form={F} name="categories" legend="Categories you supply" options={brandCategories} />
+        <Field form={F} name="links" label="Product links" optional type="url" inputmode="url" placeholder="Website or catalogue link" />
+        <div class="field" data-field="catalogue">
+          <label for={`${F}-catalogue`}>Catalogue upload<span class="opt"> (optional)</span></label>
+          <input
+            type="file" id={`${F}-catalogue`} name="catalogue" multiple
+            accept=".pdf,.jpg,.jpeg,.png,.xlsx,application/pdf,image/jpeg,image/png,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            aria-describedby={`${F}-catalogue-h ${F}-catalogue-e`}
+          />
+          <p class="help" id={`${F}-catalogue-h`}>PDF, JPG, PNG or XLSX, up to 5 files of 10 MB each.</p>
+          <p class="error" id={`${F}-catalogue-e`} data-error hidden></p>
+        </div>
+        <Field form={F} name="moq" label="Minimum order quantity (MOQ)" optional placeholder="For example, units per SKU" />
+        <ChoiceGroup form={F} name="bis" legend="BIS / certification status" type="radio" options={bisOptions} columns={3} />
+        <Field form={F} name="message" label="Message" optional as="textarea" placeholder="Tell us what you make and where you supply today." wide />
+        <Consent form={F} text="I agree that TenSky Wholesale may contact me about this partnership enquiry." />
+      </FormShell>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .who-frame { max-width: 600px; margin-left: auto; }
+  .who { background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .who-title { font-family: var(--font-head); font-weight: 400; font-size: 17px; }
+  @media (min-width: 1024px) { .who { padding: 32px 40px; } }
+  .looks { margin: 0; border-top: 1px solid #E3D3AE; }
+  .looks li { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; row-gap: 4px; padding: 18px 0; border-bottom: 1px solid #E3D3AE; }
+  .looks-icon { color: var(--gold-on-light); grid-row: span 2; padding-top: 2px; }
+  .looks h3 { font-size: 17px; font-weight: 700; }
+  .looks p { color: var(--muted); }
+  @media (min-width: 900px) {
+    .looks li { grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; }
+    .looks-icon { grid-row: auto; padding: 0; }
+  }
+</style>

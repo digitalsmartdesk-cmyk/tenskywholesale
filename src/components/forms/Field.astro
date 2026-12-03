@@ -1,0 +1,47 @@
+---
+interface Props {
+  form: string;
+  name: string;
+  label: string;
+  optional?: boolean;
+  type?: 'text' | 'tel' | 'email' | 'url' | 'number';
+  as?: 'input' | 'textarea' | 'select';
+  options?: readonly string[];
+  placeholder?: string;
+  help?: string;
+  inputmode?: 'text' | 'numeric' | 'tel' | 'email' | 'url' | 'decimal';
+  autocomplete?: string;
+  maxlength?: number;
+  wide?: boolean;
+}
+const {
+  form, name, label, optional = false, type = 'text', as = 'input', options = [], placeholder,
+  help, inputmode, autocomplete, maxlength, wide = false,
+} = Astro.props;
+const id = `${form}-${name}`;
+const describedBy = [help && `${id}-h`, `${id}-e`].filter(Boolean).join(' ');
+---
+<div class:list={['field', { 'field--wide': wide }]} data-field={name}>
+  <label for={id}>{label}{optional && <span class="opt"> (optional)</span>}</label>
+  {as === 'input' && (
+    <input
+      id={id} name={name} type={type} placeholder={placeholder} inputmode={inputmode}
+      autocomplete={autocomplete} maxlength={maxlength} aria-describedby={describedBy}
+      aria-required={optional ? undefined : 'true'}
+    />
+  )}
+  {as === 'textarea' && (
+    <textarea
+      id={id} name={name} rows="4" placeholder={placeholder} maxlength={maxlength ?? 5000}
+      aria-describedby={describedBy} aria-required={optional ? undefined : 'true'}
+    />
+  )}
+  {as === 'select' && (
+    <select id={id} name={name} aria-describedby={describedBy} aria-required={optional ? undefined : 'true'}>
+      <option value="">Select one</option>
+      {options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  )}
+  {help && <p class="help" id={`${id}-h`}>{help}</p>}
+  <p class="error" id={`${id}-e`} data-error hidden></p>
+</div>

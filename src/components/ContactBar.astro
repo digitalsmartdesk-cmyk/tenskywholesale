@@ -1,0 +1,41 @@
+---
+/** Sticky "WhatsApp / Call" bar on small screens and a floating WhatsApp button on large ones. */
+import Icon from './Icon.astro';
+import { whatsappHref, telHref } from '../config/site';
+---
+<aside aria-label="Quick contact">
+<div class="mobile-bar">
+  <a class="btn btn--primary" href={whatsappHref()} target="_blank" rel="noopener" data-wa>
+    <Icon name="whatsapp" size={22} />WhatsApp
+  </a>
+  <a class="btn btn--secondary" href={telHref()}>
+    <Icon name="call" size={22} />Call
+  </a>
+</div>
+
+<a class="wa-float" href={whatsappHref()} target="_blank" rel="noopener" data-wa aria-label="WhatsApp us">
+  <Icon name="whatsapp" size={28} strokeWidth={2} />
+</a>
+</aside>
+
+<style>
+  .mobile-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--logo-ink); border-top: 1px solid var(--gold-line);
+  }
+  .mobile-bar .btn { min-height: 52px; font-size: 17px; }
+  .mobile-bar .btn--secondary { border-color: var(--teal); color: var(--teal); }
+  .wa-float { display: none; }
+  @media (min-width: 1024px) {
+    .mobile-bar { display: none; }
+    .wa-float {
+      position: fixed; right: 24px; bottom: 24px; z-index: 30;
+      display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+      background: var(--teal); color: var(--ink); border: 2px solid var(--ink);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    }
+    .wa-float:hover { color: var(--ink); filter: brightness(1.06); }
+  }
+</style>

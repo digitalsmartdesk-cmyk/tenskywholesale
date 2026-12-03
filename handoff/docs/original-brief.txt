@@ -1,0 +1,135 @@
+Design a B2B website for TenSky Wholesale, a multi-category distributor based in Delhi NCR (India). I've attached two brand files:
+1. The full horizontal logo (gold "TS" monogram with a teal swoosh, "TENSKY" in white, "WHOLESALE" in gold, tagline "MULTI-CATEGORY DISTRIBUTION")
+2. The square app-style icon (gold "TS" monogram in a gold-framed, rounded black tile)
+
+Use both exactly as supplied. Don't redraw, recolour or stretch them.
+
+## 1. About the business
+TenSky Wholesale supplies a curated range of fresh, mid-to-premium consumer products to independent retailers in Delhi NCR and North India. It launches with four categories:
+- Hosiery & intimates: shapewear bundles, bamboo-blend sock gift boxes, merino thermal sets, compression travel socks, wireless bra-and-brief sets
+- Footwear: knit running sneakers, memory-foam walking sneakers, men's leather casuals, orthotic comfort sandals, women's platform sneakers
+- Mobile accessories: 65W GaN fast chargers, 20,000mAh power banks, ANC earbuds, 3-in-1 wireless charging stations, CarPlay / Android Auto adapters
+- Car accessories: dual-channel dash cams, jump-starter + compressor kits, cordless tyre inflators, model-specific floor liners
+
+More categories will follow later: cosmetics, ladies' suits, packaging, utensils, LED lighting. Show these only as "Coming soon".
+
+What sets TenSky apart:
+- Curated, not a catalogue dump: a small, fast-refreshing range of products that sell
+- Compliance-checked stock: chargers and power banks are BIS-registered, footwear meets BIS QCOs, cosmetics come sealed from authorised sources
+- Small-lot replenishment, with next-day top-ups in serviced clusters
+- Fair trade credit for approved retailers, plus exchange on slow sizes and colours where suppliers allow it
+- One distributor for several categories
+
+## 2. Audiences and what each must be able to do
+1. Retailers (primary): mobile accessory shops and repair counters, innerwear and apparel stores, footwear stores, auto-accessory shops and installers. Goal: understand the offer, browse categories, and either request a catalogue / starter kit or open a trade account. Many use phones and WhatsApp first.
+2. Brands and manufacturers (secondary): national brands, regional manufacturers (e.g., Tiruppur), OEM / private-label makers. Goal: understand TenSky's reach and discipline, and submit a partnership / supply enquiry.
+3. Corporate buyers (tertiary): festive and Diwali gifting (sock gift boxes, power banks). Goal: send a bulk enquiry.
+
+## 3. Brand and visual direction
+Base the look on the logo: premium, confident, modern, "gold on black" with a teal accent. It should feel trustworthy and established, not flashy or e-commerce-cheap.
+
+Colours (sample the attached files and adjust to match exactly):
+- Ink / near-black: #0B0F14 (main dark background, hero, footer)
+- Gold gradient: #F5D77A → #D4A440 → #A87B1F (headline accents, key numbers, icons, thin dividers; use sparingly)
+- Teal accent: #19C6D9 (links, secondary buttons, highlights; echoes the swoosh)
+- Warm white: #F4F1EA (text on dark); light sections in #FFFFFF / #F7F5F0
+- Neutral greys for body text and borders
+
+Alternate dark and light sections so the page doesn't feel heavy. Keep gold for emphasis only, never for large blocks of body text. Body text must meet WCAG AA contrast.
+
+Typography:
+- Headings: a wide geometric sans in the spirit of the logo's "TENSKY" lettering (e.g., Michroma, Syncopate or similar). Use it for short headings only.
+- Body / UI: a clean, highly legible sans (e.g., Inter or Manrope)
+- Numbers in tabular figures
+
+Graphic motifs:
+- Thin gold rules and corner frames, echoing the icon's frame
+- A subtle teal swoosh curve as a section divider or background accent, used once or twice per page, not everywhere
+- Product shots on clean dark or light backgrounds with soft shadows. Use neutral placeholder product photos with no real brand names or logos visible.
+
+Tone of voice: plain, direct, trade-savvy. Speak to a shop owner: "Stock what sells. Top up weekly. Pay on fair terms." No hype, no jargon.
+
+## 4. Sitemap
+1. Home
+2. Categories (overview) + one page per category (Hosiery & Intimates, Footwear, Mobile Accessories, Car Accessories)
+3. For Retailers (how it works, terms, starter kits, open a trade account)
+4. For Brands & Manufacturers (partner with us)
+5. Quality & Compliance
+6. Corporate Gifting
+7. About TenSky
+8. Contact
+
+Global header: logo on the left; nav; two buttons on the right: "Open a trade account" (gold, primary) and "WhatsApp us" (teal outline). On mobile, collapse to a menu and add a sticky bottom bar with "WhatsApp" and "Call".
+Global footer: logo, short description, quick links, categories, contact block ([phone], [WhatsApp], [email], [warehouse address, Delhi NCR]), GSTIN placeholder, © TenSky Wholesale.
+
+## 5. Page-by-page content
+
+### Home
+1. Hero (dark): headline "Fresh products that sell. Delivered in small lots, on fair terms." Subline: "TenSky Wholesale is a multi-category distributor for independent retailers across Delhi NCR and North India." Buttons: "Open a trade account" and "Get the catalogue on WhatsApp". Visual: a curated arrangement of the four category products with the gold-frame motif.
+2. Category strip: four cards (Hosiery & Intimates, Footwear, Mobile Accessories, Car Accessories), each with an image, a one-line description and "View range". Add a small "Coming soon" row: Cosmetics, Ladies' Suits, Packaging, Utensils, LED Lighting.
+3. Why retailers choose TenSky (four or five icon tiles): Curated range · Compliance-checked stock · Small-lot top-ups · Fair credit for approved retailers · One supplier, several categories
+4. How it works (four steps): Visit or WhatsApp → Starter kit delivered → Weekly or fortnightly top-ups → Add a second category
+5. Starter kits teaser: "Start with a ready-to-sell kit for your counter: tier-1 products in sellable sizes, with a display." CTA: "Request a starter kit"
+6. Quality & compliance band (dark): badges for "BIS-registered electronics", "BIS QCO footwear", "Sealed, traceable cosmetics" (generic badge designs, not official BIS marks). Link to the Quality page.
+7. For brands & manufacturers band: "Grow in North India with a distributor that sells through, not just stocks." CTA: "Partner with us"
+8. Service area: a simple stylised map of Delhi NCR with a "Now serving / Coming next" list (Delhi NCR now; western UP and Haryana next). No real map embeds.
+9. Final CTA band + WhatsApp button
+
+### Category pages (one template, four pages)
+- Category hero with headline and short description
+- Featured products: a grid of the five products listed in section 1, each with image, name, two or three key features, and "Ask for price" / "Add to enquiry" (no public prices)
+- "What we check before we stock it": category-specific checklist. Mobile: BIS registration, charging safety, warranty. Footwear: size curve, BIS QCO, comfort. Hosiery: fabric, size runs, pack composition. Car: fitment, safety, installation.
+- "Ordering & terms" summary box (see For Retailers)
+- Enquiry CTA
+
+### For Retailers
+- How it works (expanded four steps)
+- Trade terms: "Credit available for approved retailers after two clean orders", "Exchange on slow sizes and colours where suppliers allow", "Next-day top-ups in serviced clusters", "Early-payment discount". Use generic wording; don't show specific credit days.
+- Starter kits: one card per category
+- "Open a trade account" form: shop name, owner name, mobile (WhatsApp), GSTIN, area / market, categories of interest (multi-select), current monthly purchase range (dropdown), how you heard about us. Add a consent checkbox and a submit button. Show a success state.
+- FAQ accordion (minimum order, delivery areas, payment modes, returns and exchanges, credit eligibility)
+
+### For Brands & Manufacturers
+- Value proposition: focused range, active retailer coverage in North India, disciplined sell-through, clear compliance process, fast and clean payments
+- "What we look for": compliant products, reliable supply, fair credit terms, exchange / defect policies, room for OEM / private-label partnerships
+- Partnership enquiry form: company, contact person, role, phone, email, categories, product links / catalogue upload, typical credit days offered, MOQ, BIS / certification status (Yes / In progress / Not applicable), message
+
+### Quality & Compliance
+Explain the checks in plain language with an icon per category. Add a "Our promise" box and a note that certificate numbers are shared with every product listing on request.
+
+### Corporate Gifting
+Gift sets (sock gift boxes, thermal sets, power banks, wireless chargers), custom packaging option, bulk enquiry form, seasonal banner placeholder "Diwali & wedding season".
+
+### About
+A short story placeholder [founder story / mission], values (curate, comply, replenish, be fair), team placeholders, and a "Where we're headed" timeline: 2027 launch in Delhi NCR → expand across North India → private-label ranges.
+
+### Contact
+WhatsApp, phone and email cards; warehouse address placeholder; enquiry form; business hours.
+
+## 6. Components and interactions
+- Buttons: primary gold-gradient fill with dark text; secondary teal outline; tertiary text link in teal
+- Cards with thin gold frames on hover (subtle). No heavy shadows.
+- A floating WhatsApp button on every page (bottom right on desktop; part of the sticky bar on mobile)
+- An "enquiry list" in place of a cart: retailers add products, then send the list via WhatsApp or the form
+- Forms with clear labels, inline validation, error and success states
+- Subtle motion only (fade / slide on scroll); respect reduced-motion settings
+
+## 7. Constraints
+- Mobile-first. Most retailers will open the site on a phone from a WhatsApp link.
+- Fast and light: limited imagery per section, no autoplay video
+- Language: English, with an "EN | हिंदी" toggle in the header (design the English version; show where the toggle sits)
+- No public prices, no specific credit days, no real third-party brand logos or names, no fake testimonials, stats or certifications. Use clearly marked placeholders such as [Retailer quote placeholder] where social proof will go later.
+- Accessibility: AA contrast, focus states, alt text on images, minimum 16px body text on mobile
+
+## 8. What to deliver
+1. Home page: desktop (1440px) and mobile (390px)
+2. One category page (Mobile Accessories) as the template, desktop and mobile
+3. For Retailers page with the trade-account form, desktop and mobile
+4. For Brands & Manufacturers page, desktop
+5. A small style sheet: colours, type scale, buttons, form fields, cards, badges, icons
+
+Start with the Home page and show two visual directions:
+- (A) Dark-led and premium: mostly near-black with gold accents
+- (B) Light-led and trade-friendly: mostly white and warm-white, with dark hero and footer bands
+
+I'll pick one before you design the rest.

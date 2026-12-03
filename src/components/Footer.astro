@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import { footerLinks } from '../data/content';
+import categories from '../data/categories.json';
+import { site, telHref, mailHref, whatsappHref, isPlaceholder } from '../config/site';
+
+const c = site.contact;
+const rows = [
+  { label: 'Phone', value: c.phone, href: isPlaceholder(c.phone) ? undefined : telHref() },
+  { label: 'WhatsApp', value: c.whatsapp, href: isPlaceholder(c.whatsapp) ? undefined : whatsappHref() },
+  { label: 'Email', value: c.email, href: isPlaceholder(c.email) ? undefined : mailHref() },
+  { label: 'Warehouse', value: c.address },
+  { label: 'GSTIN', value: c.gstin },
+];
+---
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo width={300} class="footer-logo" />
+        <p>A multi-category distributor for independent retailers across Delhi NCR and North India.</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="footer-head">Quick links</h2>
+        <ul role="list">
+          {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Categories">
+        <h2 class="footer-head">Categories</h2>
+        <ul role="list">
+          {categories.categories.map((cat) => <li><a href={`/categories/${cat.slug}`}>{cat.name}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-head">Contact</h2>
+        <dl class="contact-list">
+          {rows.map((r) => (
+            <div>
+              <dt>{r.label}</dt>
+              <dd>{r.href ? <a href={r.href}>{r.value}</a> : r.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>© TenSky Wholesale</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--logo-ink); border-top: 1px solid var(--gold-line); padding: 48px 0 32px; }
+  .footer-grid { display: grid; gap: 36px; }
+  .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+  .footer-brand p { color: var(--muted-on-dark); max-width: 40ch; }
+  .footer-head { font-family: var(--font-head); font-weight: 400; font-size: 14px; color: var(--gold-on-dark); margin-bottom: 12px; letter-spacing: .02em; }
+  ul { margin: 0; display: flex; flex-direction: column; }
+  ul a { display: inline-flex; align-items: center; min-height: 40px; color: var(--warm-white) !important; text-decoration: none; }
+  ul a:hover { color: var(--gold-on-dark) !important; text-decoration: underline; }
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-list div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+  .contact-list dt { color: var(--muted-on-dark-2); }
+  .contact-list dd { color: var(--warm-white); overflow-wrap: anywhere; }
+  .footer-base { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-on-dark); color: var(--muted-on-dark-2); font-size: 15px; }
+  @media (min-width: 640px) {
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .site-footer { padding: 64px 0 40px; }
+    .footer-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .9fr) minmax(0, 1.3fr); gap: 40px; }
+  }
+</style>

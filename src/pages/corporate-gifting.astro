@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import HeroTiles from '../components/HeroTiles.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/forms/FormShell.astro';
+import Field from '../components/forms/Field.astro';
+import ChoiceGroup from '../components/forms/ChoiceGroup.astro';
+import Consent from '../components/forms/Consent.astro';
+import { giftSets } from '../data/content';
+import { giftOptions, packagingOptions } from '../lib/forms';
+import { site, whatsappHref } from '../config/site';
+const F = 'gifting';
+const g = site.gifting;
+---
+<BaseLayout
+  title="Corporate Gifting"
+  description="Sock gift boxes, merino thermal sets, power banks and wireless chargers for festive and corporate orders. Send one bulk enquiry with quantities and dates."
+>
+  <PageHero title="Corporate gifting" crumbs={[{ label: 'Corporate Gifting' }]} lead="Gift sets for festive and corporate orders. Send one bulk enquiry with quantities and dates.">
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="#bulk-enquiry">Send a bulk enquiry</a>
+      <a class="btn btn--secondary" href={whatsappHref('Hello TenSky, I have a corporate gifting enquiry.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp us</a>
+    </Fragment>
+    <HeroTiles slot="art" eager tiles={giftSets.map((s) => ({ image: s.image, alt: '' }))} />
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="season">
+    <div class="container">
+      <div class="frame season" data-reveal>
+        <span class="frame-b" aria-hidden="true"></span>
+        <div class="season-inner">
+          <h2 class="title-section" id="season">Diwali & wedding season</h2>
+          <p class="muted">[Seasonal banner artwork placeholder]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="sets">
+    <div class="container">
+      <SectionHeading title="Gift sets" id="sets" />
+      <ul role="list" class="grid grid--4">
+        {giftSets.map((s) => (
+          <li class="card gift" data-reveal>
+            <div class="gift-img"><img src={s.image} alt={`${s.name}, illustration`} width="400" height="300" loading="lazy" decoding="async" /></div>
+            <div class="gift-body">
+              <h3 class="card-title">{s.name}</h3>
+              <p>{s.text}</p>
+              <a class="btn btn--secondary btn--block" href={`?pick=${encodeURIComponent(s.name)}#bulk-enquiry`} data-pick={s.name} data-pick-form={F}>
+                Add to bulk enquiry<span class="visually-hidden">: {s.name}</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Prices are quoted against your quantity and date.</p>
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" aria-labelledby="packaging">
+    <div class="container packaging">
+      <div>
+        <SectionHeading title="Custom packaging" id="packaging" lead="Add your branding to the gift. Tell us what you need in the enquiry." />
+      </div>
+      <div class="frame pack-frame">
+        <span class="frame-b" aria-hidden="true"></span>
+        <dl class="pack-list">
+          <div><dt><Icon name="award" size={22} />Packaging options:</dt><dd>{g.packagingOptions}</dd></div>
+          <div><dt><Icon name="categories" size={22} />Minimum quantity:</dt><dd>{g.minimumQuantity}</dd></div>
+          <div><dt><Icon name="topups" size={22} />Lead time:</dt><dd>{g.leadTime}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="bulk-enquiry" aria-labelledby="bulk-title">
+    <div class="container form-section">
+      <div class="form-intro">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="title-section" id="bulk-title">Bulk enquiry</h2>
+        <p class="lead">The earlier you send it, the more options you have for the season.</p>
+      </div>
+      <FormShell
+        id={F}
+        submitLabel="Send bulk enquiry"
+        successTitle="Bulk enquiry sent"
+        successText="Thanks. We will come back to you with options and a quote."
+        resetLabel="Send another"
+      >
+        <Field form={F} name="company" label="Company" autocomplete="organization" />
+        <Field form={F} name="name" label="Contact name" autocomplete="name" />
+        <Field form={F} name="phone" label="Phone (WhatsApp)" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" />
+        <Field form={F} name="email" label="Email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" />
+        <ChoiceGroup form={F} name="sets" legend="Gift sets of interest" options={giftOptions} />
+        <Field form={F} name="quantity" label="Approximate quantity" inputmode="numeric" placeholder="Number of gifts" />
+        <Field form={F} name="when" label="Needed by" optional placeholder="Date or month" />
+        <Field form={F} name="city" label="Delivery city" optional autocomplete="address-level2" />
+        <Field form={F} name="packaging" label="Custom packaging" optional as="select" options={packagingOptions} />
+        <Field form={F} name="message" label="Message" optional as="textarea" wide />
+        <Consent form={F} text="I agree that TenSky Wholesale may contact me about this enquiry." />
+      </FormShell>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .season { padding: 0; }
+  .season-inner {
+    background: #FBF3DF; border: 1px solid #EFD9A8; min-height: 200px; padding: 40px 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  }
+  .gift { padding: 0; overflow: hidden; gap: 0; }
+  .gift-img { background: var(--tile); }
+  .gift-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+  .gift-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .gift-body .btn { margin-top: auto; }
+  .packaging { display: grid; gap: 24px; align-items: center; }
+  .pack-frame { padding: 0; }
+  .pack-list { margin: 0; background: var(--panel); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .pack-list div { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .pack-list dt { display: inline-flex; align-items: center; gap: 12px; }
+  .pack-list dt :global(svg) { color: var(--gold-on-dark); }
+  .pack-list dd { margin: 0; color: var(--muted-on-dark); }
+  @media (min-width: 1024px) {
+    .packaging { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .pack-list { padding: 32px 40px; }
+    .packaging :global(.heading) { margin-bottom: 0; }
+  }
+</style>

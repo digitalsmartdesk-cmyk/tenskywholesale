@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Badges from '../components/Badges.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappHref } from '../config/site';
+import type { IconName } from '../components/icons';
+
+// Wording drafted by the designer; client to confirm (handoff/docs/open-items.md).
+const checks: { slug: string; name: string; icon: IconName; intro: string; points: string[] }[] = [
+  {
+    slug: 'mobile-accessories', name: 'Mobile Accessories', icon: 'bolt',
+    intro: 'Chargers and power banks must be BIS-registered.',
+    points: ['We verify the BIS registration of every charger and power bank model', 'Supplier test reports are kept on file', 'Warranty as per manufacturer'],
+  },
+  {
+    slug: 'footwear', name: 'Footwear', icon: 'shoe',
+    intro: 'Footwear we stock must meet the BIS Quality Control Orders that apply to it.',
+    points: ['BIS QCO compliance', 'Size mix confirmed before you order', 'Comfort and finish looked at on samples'],
+  },
+  {
+    slug: 'hosiery-intimates', name: 'Hosiery & Intimates', icon: 'award',
+    intro: 'You should know what is in the pack before you order it.',
+    points: ['Fabric checked against the label', 'Size runs the supplier can replenish', 'Pieces, sizes and colours stated'],
+  },
+  {
+    slug: 'car-accessories', name: 'Car Accessories', icon: 'compliance',
+    intro: 'The right fit, and clear notes for the person installing it.',
+    points: ['Car model and year confirmed for fitted items', 'Supplier safety information reviewed', 'Installation needs stated'],
+  },
+];
+const heroPoints: { icon: IconName; text: string }[] = [
+  { icon: 'compliance', text: 'BIS registration checked' },
+  { icon: 'shoe', text: 'Footwear against BIS QCOs' },
+  { icon: 'award', text: 'Sealed, traceable cosmetics (coming soon)' },
+];
+---
+<BaseLayout
+  title="Quality & Compliance"
+  description="What TenSky Wholesale checks before stock reaches your counter: BIS registration for chargers and power banks, BIS QCOs for footwear, and category checks in plain language."
+>
+  <PageHero title="Quality & compliance" crumbs={[{ label: 'Quality & Compliance' }]} lead="What we check before stock reaches your counter, in plain language.">
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/for-retailers#trade-account">Open a trade account</a>
+      <a class="btn btn--secondary" href={whatsappHref()} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp us</a>
+    </Fragment>
+    <div slot="art" class="frame points-frame">
+      <span class="frame-b" aria-hidden="true"></span>
+      <ul role="list" class="points">
+        {heroPoints.map((p) => <li><Icon name={p.icon} size={22} />{p.text}</li>)}
+      </ul>
+    </div>
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="by-category">
+    <div class="container">
+      <SectionHeading title="Checks by category" id="by-category" />
+      <ul role="list" class="grid grid--2">
+        {checks.map((c) => (
+          <li class="card" data-reveal>
+            <div class="check-head">
+              <span class="icon-tile"><Icon name={c.icon} size={24} /></span>
+              <h3 class="card-title">{c.name}</h3>
+            </div>
+            <p>{c.intro}</p>
+            <ul class="bullets muted">{c.points.map((p) => <li>{p}</li>)}</ul>
+            <a class="link-arrow" href={`/categories/${c.slug}`}>View range<span class="visually-hidden">: {c.name}</span><Icon name="arrow" size={18} /></a>
+          </li>
+        ))}
+      </ul>
+      <p class="card card--flat cosmetics"><span><strong>Cosmetics (coming soon):</strong> sealed products from authorised sources, traceable to where they came from.</span></p>
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" aria-labelledby="glance">
+    <div class="container">
+      <SectionHeading title="At a glance" id="glance" />
+      <Badges />
+      <p class="note">Illustrative badges, not official certification marks.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="promise">
+    <div class="container">
+      <div class="frame promise" data-reveal>
+        <span class="frame-b" aria-hidden="true"></span>
+        <div class="promise-inner">
+          <span class="rule" aria-hidden="true"></span>
+          <h2 class="title-section" id="promise">Our promise</h2>
+          <ul class="bullets muted">
+            <li>We list only stock that has been through the checks above.</li>
+            <li>If you have a question about a product’s compliance, ask us before you order.</li>
+            <li>Certificate numbers are shared with every product listing on request.</li>
+          </ul>
+          <a class="btn btn--primary" href={whatsappHref('Hello TenSky, please share compliance details for:')} target="_blank" rel="noopener">Ask for compliance details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .points-frame { max-width: 600px; margin-left: auto; }
+  .points { margin: 0; background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .points li { display: flex; align-items: center; gap: 14px; }
+  .points :global(svg) { color: var(--gold-on-dark); }
+  @media (min-width: 1024px) { .points { padding: 32px 40px; } }
+  .check-head { display: flex; align-items: center; gap: 14px; }
+  .check-head .icon-tile { width: 40px; height: 40px; }
+  .card .link-arrow { margin-top: auto; }
+  .cosmetics { margin-top: 20px; flex-direction: row; }
+  .cosmetics strong { color: var(--text); }
+  .promise { padding: 0; }
+  .promise-inner { background: var(--white); border: 1px solid #EFD9A8; padding: 36px 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  @media (min-width: 1024px) { .promise-inner { padding: 48px 56px; } }
+</style>

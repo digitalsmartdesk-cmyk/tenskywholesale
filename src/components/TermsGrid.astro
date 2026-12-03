@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { tradeTerms } from '../data/content';
+---
+<ul role="list" class="grid grid--4 terms">
+  {tradeTerms.map((t) => (
+    <li class="card card--dark" data-reveal>
+      <span class="term-icon"><Icon name={t.icon} size={26} /></span>
+      <h3 class="card-title">{t.title}</h3>
+      <p>{t.text}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .terms { margin: 0; }
+  .term-icon { color: var(--gold-on-dark); margin-bottom: 8px; }
+</style>

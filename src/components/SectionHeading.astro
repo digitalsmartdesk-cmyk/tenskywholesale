@@ -1,0 +1,14 @@
+---
+interface Props { title: string; id?: string; level?: 'h2' | 'h3'; lead?: string; }
+const { title, id, level = 'h2', lead } = Astro.props;
+const Tag = level;
+const hasAside = Astro.slots.has('default');
+---
+<div class:list={['heading', { 'heading--row': hasAside }]}>
+  <div>
+    <span class="rule" aria-hidden="true"></span>
+    <Tag class="title-section" id={id}>{title}</Tag>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {hasAside && <slot />}
+</div>

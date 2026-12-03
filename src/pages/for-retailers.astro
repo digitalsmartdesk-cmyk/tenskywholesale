@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import TermsGrid from '../components/TermsGrid.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/forms/FormShell.astro';
+import Field from '../components/forms/Field.astro';
+import ChoiceGroup from '../components/forms/ChoiceGroup.astro';
+import Consent from '../components/forms/Consent.astro';
+import data from '../data/categories.json';
+import { starterKits } from '../data/content';
+import { retailerCategories, purchaseBands, heardOptions } from '../lib/forms';
+import type { IconName } from '../components/icons';
+
+const heroPoints: { icon: IconName; text: string }[] = [
+  { icon: 'compliance', text: 'Compliance-checked stock' },
+  { icon: 'topups', text: 'Small-lot top-ups' },
+  { icon: 'credit', text: 'Fair credit for approved retailers' },
+  { icon: 'categories', text: 'Several categories, one account' },
+];
+const catBySlug = Object.fromEntries(data.categories.map((c) => [c.slug, c]));
+const F = 'trade-account';
+---
+<BaseLayout
+  title="For Retailers"
+  description="Open a trade account with TenSky Wholesale. Starter kits, weekly or fortnightly top-ups, and credit for approved retailers after two clean orders."
+>
+  <PageHero
+    title="Stock what sells.<br />Top up weekly."
+    crumbs={[{ label: 'For Retailers' }]}
+    lead="For mobile accessory shops and repair counters, innerwear and apparel stores, footwear stores, and auto-accessory shops and installers."
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="#trade-account">Open a trade account</a>
+      <a class="btn btn--secondary" href="#starter-kits">Request a starter kit</a>
+    </Fragment>
+    <div slot="art" class="frame hero-points-frame">
+      <span class="frame-b" aria-hidden="true"></span>
+      <ul role="list" class="hero-points">
+        {heroPoints.map((p) => <li><Icon name={p.icon} size={22} />{p.text}</li>)}
+      </ul>
+    </div>
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="how">
+    <div class="container">
+      <SectionHeading title="How it works" id="how" />
+      <ProcessSteps detailed />
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" aria-labelledby="terms">
+    <div class="container">
+      <SectionHeading title="Trade terms" id="terms" />
+      <TermsGrid />
+      <p class="note">Full terms are shared when your account is approved.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="starter-kits" aria-labelledby="kits-title">
+    <div class="container">
+      <SectionHeading
+        title="Starter kits"
+        id="kits-title"
+        lead="Best-selling products in sellable sizes, with a counter display. One kit per category, with contents confirmed before dispatch."
+      />
+      <ul role="list" class="grid grid--4">
+        {starterKits.map((k) => {
+          const cat = catBySlug[k.slug];
+          return (
+            <li class="card kit-card" data-reveal>
+              <div class="kit-img"><img src={cat.image} alt="" width="400" height="300" loading="lazy" decoding="async" /></div>
+              <div class="kit-body">
+                <h3 class="card-title">{k.title}</h3>
+                <ul class="bullets">{k.items.map((i) => <li>{i}</li>)}</ul>
+                <a
+                  class="btn btn--secondary btn--block"
+                  href={`?pick=${encodeURIComponent(cat.name)}#trade-account`}
+                  data-pick={cat.name}
+                  data-pick-form={F}
+                >Request this kit<span class="visually-hidden">: {k.title}</span></a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" id="trade-account" aria-labelledby="account-title">
+    <div class="container form-section">
+      <div class="form-intro">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="title-section" id="account-title">Open a trade account</h2>
+        <p class="lead">Fill this in and we will contact you on WhatsApp to verify your shop.</p>
+        <ul class="bullets muted">
+          <li>No prices are published. You get them after we speak.</li>
+          <li>Credit comes after two clean orders.</li>
+          <li>Keep your GSTIN handy if you are registered.</li>
+        </ul>
+      </div>
+      <FormShell
+        id={F}
+        submitLabel="Open a trade account"
+        successTitle="Request received"
+        successText="Thanks. We will message you on WhatsApp to verify your shop and talk through your first order."
+        resetLabel="Fill in another"
+      >
+        <Field form={F} name="shop" label="Shop name" autocomplete="organization" />
+        <Field form={F} name="owner" label="Owner name" autocomplete="name" />
+        <Field form={F} name="mobile" label="Mobile (WhatsApp)" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" />
+        <Field
+          form={F} name="gstin" label="GSTIN" optional placeholder="15 characters" maxlength={15} autocomplete="off"
+          help="Needed for GST invoices with input tax credit, and before a credit account can be opened."
+        />
+        <Field form={F} name="area" label="Area / market" placeholder="For example, your market and locality" wide />
+        <ChoiceGroup form={F} name="categories" legend="Categories of interest" options={retailerCategories} />
+        <Field form={F} name="purchases" label="Your monthly purchases in these categories (all suppliers)" optional as="select" options={purchaseBands} wide />
+        <Field form={F} name="heard" label="How you heard about us" optional as="select" options={heardOptions} />
+        <Consent form={F} text="I agree that TenSky Wholesale may contact me by phone and WhatsApp about my trade account." />
+      </FormShell>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="faq">
+    <div class="container">
+      <SectionHeading title="Common questions" id="faq" />
+      <FAQ />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-points-frame { max-width: 600px; margin-left: auto; }
+  .hero-points { margin: 0; background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .hero-points li { display: flex; align-items: center; gap: 14px; color: var(--warm-white); }
+  .hero-points :global(svg) { color: var(--gold-on-dark); }
+  @media (min-width: 1024px) { .hero-points { padding: 32px 40px; } }
+  .kit-card { padding: 0; overflow: hidden; gap: 0; }
+  .kit-img { background: var(--tile); }
+  .kit-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+  .kit-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .kit-body .bullets { color: var(--muted); margin-bottom: 4px; }
+  .kit-body .btn { margin-top: auto; }
+</style>

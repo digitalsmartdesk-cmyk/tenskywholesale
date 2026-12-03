@@ -1,0 +1,32 @@
+---
+/** 2 x 2 product tiles in a gold corner frame, used in page heroes. */
+interface Tile { image: string; alt: string; caption?: string; }
+interface Props { tiles: Tile[]; eager?: boolean; }
+const { tiles, eager = false } = Astro.props;
+---
+<div class="frame tiles-frame">
+  <span class="frame-b" aria-hidden="true"></span>
+  <ul role="list" class="tiles">
+    {tiles.map((t) => (
+      <li class="tile">
+        <img src={t.image} alt={t.alt} width="400" height="300" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        {t.caption && <span class="tile-caption">{t.caption}</span>}
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .tiles-frame { padding: 12px; }
+  .tiles { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile {
+    position: relative; background: var(--sand); border: 1px solid var(--gold-frame); border-radius: 2px;
+    display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  }
+  .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  .tile-caption { padding: 0 10px 10px; color: var(--text); font-weight: 600; font-size: 15px; line-height: 1.3; }
+  @media (min-width: 1024px) {
+    .tiles-frame { padding: 16px; max-width: 600px; margin-left: auto; }
+    .tiles { gap: 12px; }
+    .tile-caption { padding: 0 14px 14px; }
+  }
+</style>

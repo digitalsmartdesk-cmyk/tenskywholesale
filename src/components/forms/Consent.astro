@@ -1,0 +1,12 @@
+---
+interface Props { form: string; text: string; }
+const { form, text } = Astro.props;
+const id = `${form}-consent`;
+---
+<div class="field field--wide consent" data-field="consent">
+  <label for={id} class="consent-label">
+    <input type="checkbox" id={id} name="consent" value="yes" aria-describedby={`${id}-e`} aria-required="true" />
+    <span>{text}</span>
+  </label>
+  <p class="error" id={`${id}-e`} data-error hidden></p>
+</div>

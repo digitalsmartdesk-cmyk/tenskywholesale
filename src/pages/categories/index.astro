@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import HeroTiles from '../../components/HeroTiles.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import EnquiryPanel from '../../components/EnquiryPanel.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import data from '../../data/categories.json';
+import { catalogueMessage } from '../../data/content';
+import { whatsappHref } from '../../config/site';
+const cats = data.categories;
+---
+<BaseLayout
+  title="Categories"
+  description="Hosiery & intimates, footwear, mobile accessories and car accessories, chosen for what sells over the counter. More categories are coming."
+>
+  <PageHero title="Categories" crumbs={[{ label: 'Categories' }]} lead="Four categories to start, chosen for what sells over the counter. More are coming.">
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href="/for-retailers#trade-account">Open a trade account</a>
+      <a class="btn btn--secondary" href={whatsappHref(catalogueMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />Get the catalogue on WhatsApp</a>
+    </Fragment>
+    <HeroTiles slot="art" eager tiles={cats.map((c) => ({ image: c.image, alt: '', caption: c.name }))} />
+  </PageHero>
+
+  <section class="section section--white" aria-labelledby="browse">
+    <div class="container">
+      <SectionHeading title="Browse by category" id="browse" />
+      <div class="grid grid--2">
+        {cats.map((c) => <div data-reveal><CategoryCard slug={c.slug} name={c.name} blurb={c.blurb} image={c.image} /></div>)}
+      </div>
+      <ComingSoon />
+    </div>
+  </section>
+
+  <EnquiryPanel />
+
+  <CtaBand title="Stock what sells. Top up on schedule." text="Open a trade account, or ask for the catalogue on WhatsApp." />
+</BaseLayout>
