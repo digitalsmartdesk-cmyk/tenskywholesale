@@ -25,4 +25,5 @@ If they disagree, the higher one wins. Tell the user about the disagreement.
 ## Working here
 - Business facts that are not yet known stay as bracketed placeholders in `src/config/site.ts` (or the data files). Don't invent them.
 - Form rules and WhatsApp message building live in `src/lib/forms.ts`; change them in one place.
+- Internal links and image paths go through `url()` from `src/lib/url.ts` (the site is served under a base path on GitHub Pages).
 - `npm run build` (includes `astro check`) and `npm test` should pass before committing.

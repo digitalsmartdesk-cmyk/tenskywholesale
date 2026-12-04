@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -72,7 +73,7 @@ const F = 'trade-account';
           const cat = catBySlug[k.slug];
           return (
             <li class="card kit-card" data-reveal>
-              <div class="kit-img"><img src={cat.image} alt="" width="400" height="300" loading="lazy" decoding="async" /></div>
+              <div class="kit-img"><img src={url(cat.image)} alt="" width="400" height="300" loading="lazy" decoding="async" /></div>
               <div class="kit-body">
                 <h3 class="card-title">{k.title}</h3>
                 <ul class="bullets">{k.items.map((i) => <li>{i}</li>)}</ul>

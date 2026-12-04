@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /** 2 x 2 product tiles in a gold corner frame, used in page heroes. */
 interface Tile { image: string; alt: string; caption?: string; }
 interface Props { tiles: Tile[]; eager?: boolean; }
@@ -9,7 +10,7 @@ const { tiles, eager = false } = Astro.props;
   <ul role="list" class="tiles">
     {tiles.map((t) => (
       <li class="tile">
-        <img src={t.image} alt={t.alt} width="400" height="300" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={url(t.image)} alt={t.alt} width="400" height="300" loading={eager ? 'eager' : 'lazy'} decoding="async" />
         {t.caption && <span class="tile-caption">{t.caption}</span>}
       </li>
     ))}

@@ -21,6 +21,15 @@ B2B website for TenSky Wholesale, a multi-category distributor for independent r
 
 Set `SITE_URL` (see `.env.example`) before building for production, and the real WhatsApp number in `src/config/site.ts`: until then the WhatsApp links open without a number.
 
+## Publishing (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main`.
+One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The site is then at https://digitalsmartdesk-cmyk.github.io/tenskywholesale/.
+
+The workflow sets the address and base path automatically, including for a custom domain later.
+Internal links and images go through `url()` in `src/lib/url.ts` so they work under `/tenskywholesale/`: use it for any new link.
+
 ## Where things are
 
 | Path | Contents |

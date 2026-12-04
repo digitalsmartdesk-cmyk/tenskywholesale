@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Logo from './Logo.astro';
 import { footerLinks } from '../data/content';
 import categories from '../data/categories.json';
@@ -23,13 +24,13 @@ const rows = [
       <nav aria-label="Quick links">
         <h2 class="footer-head">Quick links</h2>
         <ul role="list">
-          {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {footerLinks.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Categories">
         <h2 class="footer-head">Categories</h2>
         <ul role="list">
-          {categories.categories.map((cat) => <li><a href={`/categories/${cat.slug}`}>{cat.name}</a></li>)}
+          {categories.categories.map((cat) => <li><a href={url(`/categories/${cat.slug}`)}>{cat.name}</a></li>)}
         </ul>
       </nav>
       <div>

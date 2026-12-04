@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import HeroTiles from '../components/HeroTiles.astro';
@@ -44,7 +45,7 @@ const g = site.gifting;
       <ul role="list" class="grid grid--4">
         {giftSets.map((s) => (
           <li class="card gift" data-reveal>
-            <div class="gift-img"><img src={s.image} alt={`${s.name}, illustration`} width="400" height="300" loading="lazy" decoding="async" /></div>
+            <div class="gift-img"><img src={url(s.image)} alt={`${s.name}, illustration`} width="400" height="300" loading="lazy" decoding="async" /></div>
             <div class="gift-body">
               <h3 class="card-title">{s.name}</h3>
               <p>{s.text}</p>

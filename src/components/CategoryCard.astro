@@ -1,15 +1,16 @@
 ---
+import { url } from '../lib/url';
 import Icon from './Icon.astro';
 interface Props { slug: string; name: string; blurb: string; image: string; level?: 'h2' | 'h3'; }
 const { slug, name, blurb, image, level = 'h3' } = Astro.props;
 const Tag = level;
 ---
 <article class="card cat-card">
-  <div class="cat-img"><img src={image} alt="" width="400" height="300" loading="lazy" decoding="async" /></div>
+  <div class="cat-img"><img src={url(image)} alt="" width="400" height="300" loading="lazy" decoding="async" /></div>
   <div class="cat-body">
     <Tag class="card-title">{name}</Tag>
     <p>{blurb}</p>
-    <a class="link-arrow" href={`/categories/${slug}`}>View range<span class="visually-hidden">: {name}</span><Icon name="arrow" size={18} /></a>
+    <a class="link-arrow" href={url(`/categories/${slug}`)}>View range<span class="visually-hidden">: {name}</span><Icon name="arrow" size={18} /></a>
   </div>
 </article>
 <style>

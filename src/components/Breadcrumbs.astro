@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 interface Props { items: { href?: string; label: string }[]; }
 const { items } = Astro.props;
 const all = [{ href: '/', label: 'Home' }, ...items];
@@ -8,7 +9,7 @@ const all = [{ href: '/', label: 'Home' }, ...items];
     {all.map((item, i) => (
       <li>
         {i < all.length - 1 && item.href
-          ? <a href={item.href}>{item.label}</a>
+          ? <a href={url(item.href)}>{item.label}</a>
           : <span aria-current="page">{item.label}</span>}
       </li>
     ))}

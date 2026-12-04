@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /**
  * The supplied horizontal logo, unaltered. The PNG has a dark background baked
  * in, so (as in the reference) it is cropped and feathered with CSS and only
@@ -28,7 +29,7 @@ const [webp1, webp2, png2] = await Promise.all([
   getImage({ src: logo, width: w1 * 2, format: 'png' }),
 ]);
 ---
-<a href="/" class:list={['logo', className]} style={`width:${width}px;height:${boxH}px`}>
+<a href={url('/')} class:list={['logo', className]} style={`width:${width}px;height:${boxH}px`}>
   <span class="logo-inner">
     <picture>
       <source type="image/webp" srcset={`${webp1.src} 1x, ${webp2.src} 2x`} />

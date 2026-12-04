@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import '@fontsource/michroma/400.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -44,7 +45,7 @@ const ogImageUrl = new URL(ogImage.src, site.url).href;
     <meta name="theme-color" content="#03080D" />
     <link rel="icon" type="image/png" sizes="32x32" href={favicon32.src} />
     <link rel="apple-touch-icon" href={appleIcon.src} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <!-- Social previews: WhatsApp reads these. -->
     <meta property="og:type" content="website" />

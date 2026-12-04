@@ -1,10 +1,11 @@
 ---
+import { url, stripBase } from '../lib/url';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav } from '../data/content';
 import { site, whatsappHref } from '../config/site';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = stripBase(Astro.url.pathname).replace(/(.)\/$/, '$1');
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <header class="site-header on-dark" data-header>
@@ -12,7 +13,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     <div class="container topbar-inner">
       <span class="topbar-text">{site.topBarText}</span>
       <div class="topbar-tools">
-        <a href="/categories#enquiry" class="enquiry-link" data-enquiry-link>
+        <a href={url('/categories#enquiry')} class="enquiry-link" data-enquiry-link>
           <Icon name="list" size={16} />
           <span>Enquiry list (<span data-enquiry-count>0</span>)</span>
         </a>
@@ -33,13 +34,13 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
       <nav aria-label="Main" class="nav-desktop">
         <ul role="list">
           {nav.map((item) => (
-            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+            <li><a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
         </ul>
       </nav>
 
       <div class="actions-desktop">
-        <a class="btn btn--primary btn--sm" href="/for-retailers#trade-account">Open a trade account</a>
+        <a class="btn btn--primary btn--sm" href={url('/for-retailers#trade-account')}>Open a trade account</a>
         <a class="btn btn--secondary btn--sm" href={whatsappHref()} target="_blank" rel="noopener" data-wa>
           <Icon name="whatsapp" size={20} />WhatsApp us
         </a>
@@ -79,18 +80,18 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
   <div id="mobile-menu" class="mobile-menu" data-menu hidden>
     <nav aria-label="Main" class="container">
       <ul role="list" class="mobile-nav">
-        <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+        <li><a href={url('/')} aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
         {nav.map((item) => (
-          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
         <li>
-          <a href="/categories#enquiry" data-enquiry-link>
+          <a href={url('/categories#enquiry')} data-enquiry-link>
             Enquiry list (<span data-enquiry-count>0</span>)
           </a>
         </li>
       </ul>
       <div class="mobile-menu-actions">
-        <a class="btn btn--primary btn--block" href="/for-retailers#trade-account">Open a trade account</a>
+        <a class="btn btn--primary btn--block" href={url('/for-retailers#trade-account')}>Open a trade account</a>
         <a class="btn btn--secondary btn--block" href={whatsappHref()} target="_blank" rel="noopener" data-wa>
           <Icon name="whatsapp" size={20} />WhatsApp us
         </a>

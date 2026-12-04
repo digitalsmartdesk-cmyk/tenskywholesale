@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import HeroTiles from '../components/HeroTiles.astro';
@@ -23,7 +24,7 @@ const cats = data.categories;
   <PageHero title="Fresh products that sell." size="hero" lead="TenSky Wholesale is a multi-category distributor for independent retailers across Delhi NCR and North India.">
     <p slot="subtitle" class="hero-sub gold-text">Delivered in small lots, on fair terms.</p>
     <Fragment slot="actions">
-      <a class="btn btn--primary" href="/for-retailers#trade-account">Open a trade account</a>
+      <a class="btn btn--primary" href={url('/for-retailers#trade-account')}>Open a trade account</a>
       <a class="btn btn--secondary" href={whatsappHref(catalogueMessage)} target="_blank" rel="noopener">
         <Icon name="whatsapp" size={20} />Get the catalogue on WhatsApp
       </a>
@@ -72,12 +73,12 @@ const cats = data.categories;
           <h2 class="title-section" id="kits">Starter kits</h2>
           <p class="lead">Start with a ready-to-sell kit for your counter: best-selling products in sellable sizes, with a counter display.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="/for-retailers#trade-account">Request a starter kit</a>
+            <a class="btn btn--primary" href={url('/for-retailers#trade-account')}>Request a starter kit</a>
           </div>
-          <a class="link-arrow" href="/for-retailers#starter-kits">See kits by category<Icon name="arrow" size={18} /></a>
+          <a class="link-arrow" href={url('/for-retailers#starter-kits')}>See kits by category<Icon name="arrow" size={18} /></a>
         </div>
         <ul role="list" class="kits-art">
-          {cats.map((c) => <li><img src={c.image} alt="" width="400" height="300" loading="lazy" decoding="async" /></li>)}
+          {cats.map((c) => <li><img src={url(c.image)} alt="" width="400" height="300" loading="lazy" decoding="async" /></li>)}
         </ul>
       </div>
     </div>
@@ -86,7 +87,7 @@ const cats = data.categories;
   <section class="section section--dark on-dark" aria-labelledby="quality">
     <div class="container">
       <SectionHeading title="Quality & compliance" id="quality">
-        <a class="link-arrow" href="/quality">See what we check<Icon name="arrow" size={18} /></a>
+        <a class="link-arrow" href={url('/quality')}>See what we check<Icon name="arrow" size={18} /></a>
       </SectionHeading>
       <Badges />
       <p class="note">Illustrative badges, not official certification marks.</p>
@@ -102,7 +103,7 @@ const cats = data.categories;
             <p class="eyebrow gold-text">For brands & manufacturers</p>
             <h2 class="title-section brands-title" id="brands-title">Grow in North India with a distributor that sells through, not just stocks.</h2>
           </div>
-          <a class="btn btn--primary" href="/for-brands">Partner with us</a>
+          <a class="btn btn--primary" href={url('/for-brands')}>Partner with us</a>
         </div>
       </div>
     </div>
