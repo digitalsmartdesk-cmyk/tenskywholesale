@@ -1,6 +1,6 @@
 # TenSky Wholesale website
 
-Astro site built from the design handoff in `handoff/`. See `README.md` for structure and commands.
+Static Astro showcase site built from the design handoff in `handoff/`. No server: forms open WhatsApp with the details filled in. See `README.md` for structure and commands.
 
 ## Sources, in order of authority
 1. `handoff/docs/changes.md`: the client's confirmed changes
@@ -24,5 +24,5 @@ If they disagree, the higher one wins. Tell the user about the disagreement.
 
 ## Working here
 - Business facts that are not yet known stay as bracketed placeholders in `src/config/site.ts` (or the data files). Don't invent them.
-- Form rules live in `src/lib/forms.ts` and are shared by browser and server; change them in one place.
+- Form rules and WhatsApp message building live in `src/lib/forms.ts`; change them in one place.
 - `npm run build` (includes `astro check`) and `npm test` should pass before committing.

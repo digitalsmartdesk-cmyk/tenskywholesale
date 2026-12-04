@@ -208,7 +208,8 @@ input, select, textarea { font: inherit; }
 .form-success h3:focus { outline: none; }
 .form-success p { color: var(--muted); }
 .success-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--success); color: var(--white); }
-.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-note { font-size: var(--small); color: var(--muted); text-align: center; }
+.form-success .form-note { text-align: left; }
 
 /* Form section layout: intro on the left, form on the right */
 .form-section { display: grid; gap: 28px; }

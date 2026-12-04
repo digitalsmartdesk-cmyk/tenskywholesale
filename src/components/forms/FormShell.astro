@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import type { FormId } from '../../lib/forms';
+import { whatsappHref } from '../../config/site';
 
 interface Props {
   id: FormId;
@@ -10,18 +11,14 @@ interface Props {
   resetLabel: string;
   /** Keep the entered values when the user chooses to send again. */
   keepOnReset?: boolean;
-  multipart?: boolean;
   heading?: string;
   class?: string;
 }
-const { id, submitLabel, successTitle, successText, resetLabel, keepOnReset = false, multipart = false, heading, class: className } = Astro.props;
+const { id, submitLabel, successTitle, successText, resetLabel, keepOnReset = false, heading, class: className } = Astro.props;
 ---
 <div class:list={['form-card', className]}>
   <form
     data-form={id}
-    action={`/api/forms/${id}`}
-    method="post"
-    enctype={multipart ? 'multipart/form-data' : undefined}
     novalidate
     aria-label={heading ?? submitLabel}
   >
@@ -31,18 +28,15 @@ const { id, submitLabel, successTitle, successText, resetLabel, keepOnReset = fa
     <div class="form-grid">
       <slot />
     </div>
-    <!-- Spam protection: a field people never see, and the time the form was opened. -->
-    <div class="hp" aria-hidden="true">
-      <label for={`${id}-website`}>Leave this empty</label>
-      <input type="text" id={`${id}-website`} name="website" tabindex="-1" autocomplete="off" />
-    </div>
-    <input type="hidden" name="_t" value="" />
-    <button type="submit" class="btn btn--primary btn--block">{submitLabel}</button>
+    <button type="submit" class="btn btn--primary btn--block"><Icon name="whatsapp" size={20} />{submitLabel}</button>
+    <p class="form-note">Opens WhatsApp with your details filled in. Press send there to finish.</p>
+    <noscript><p class="form-note">This form needs JavaScript. You can also <a href={whatsappHref()}>message us on WhatsApp</a> directly.</p></noscript>
   </form>
   <div class="form-success" role="status" data-form-success hidden>
     <span class="success-icon"><Icon name="check" size={28} strokeWidth={2.4} /></span>
     <h3 tabindex="-1" data-success-heading>{successTitle}</h3>
-    <p>{successText}</p>
+    <p><strong>Press send in WhatsApp to finish.</strong> {successText}</p>
+    <p class="form-note">WhatsApp did not open? <a href="#" target="_blank" rel="noopener" data-wa-retry>Open it again</a>.</p>
     <button type="button" class="btn btn--secondary" data-form-reset data-keep={keepOnReset ? 'true' : undefined}>{resetLabel}</button>
   </div>
 </div>

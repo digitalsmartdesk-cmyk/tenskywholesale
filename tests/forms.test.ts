@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { forms, isMobile, isGstin, isEmail, normaliseMobile, validateField, validateFiles, validateForm } from '../src/lib/forms';
-import { process, MIN_FILL_MS } from '../src/lib/submit';
+import { forms, isMobile, isGstin, isEmail, normaliseMobile, validateField, validateForm, whatsappMessage } from '../src/lib/forms';
 
 describe('mobile numbers', () => {
   it.each(['9876543210', '+91 98765 43210', '919876543210', '09876543210', '98765-43210'])('accepts %s', (v) => {
@@ -62,52 +61,23 @@ describe('field rules', () => {
   });
 });
 
-describe('uploads', () => {
-  const mb = 1024 * 1024;
-  it('limits count, size and type', () => {
-    expect(validateFiles([{ name: 'a.pdf', size: mb }])).toBe('');
-    expect(validateFiles(Array.from({ length: 6 }, () => ({ name: 'a.pdf', size: 1 })))).toBe('Choose up to 5 files.');
-    expect(validateFiles([{ name: 'a.pdf', size: 11 * mb }])).toBe('Each file must be 10 MB or smaller.');
-    expect(validateFiles([{ name: 'a.exe', size: 1 }])).toBe('Use PDF, JPG, PNG or XLSX files.');
+describe('WhatsApp message', () => {
+  it('lists filled fields with their labels, skipping consent and empty ones', () => {
+    const values: Record<string, string[]> = {
+      shop: ['Asha Mobiles'], owner: ['Asha'], mobile: ['+91 98765 43210'], gstin: ['07aaaaa0000a1z5'],
+      area: ['Karol Bagh'], categories: ['Footwear', 'Mobile Accessories'], purchases: [''], consent: ['yes'],
+    };
+    const labels: Record<string, string> = { shop: 'Shop name', owner: 'Owner name', mobile: 'Mobile (WhatsApp)', gstin: 'GSTIN', area: 'Area / market', categories: 'Categories of interest' };
+    const msg = whatsappMessage(forms['trade-account'], (n) => values[n] ?? [], (n) => labels[n] ?? n);
+    expect(msg).toBe(
+      'Hello TenSky, I would like to open a trade account.\n\n' +
+      'Shop name: Asha Mobiles\nOwner name: Asha\nMobile (WhatsApp): 9876543210\nGSTIN: 07AAAAA0000A1Z5\n' +
+      'Area / market: Karol Bagh\nCategories of interest: Footwear, Mobile Accessories',
+    );
   });
-});
-
-describe('server processing', () => {
-  const contact = () => {
-    const d = new FormData();
-    d.set('name', 'Asha');
-    d.set('mobile', '+91 98765 43210');
-    d.set('who', 'Retailer');
-    d.set('message', 'Hello');
-    d.set('consent', 'yes');
-    return d;
-  };
-  it('accepts a valid form and normalises the mobile', () => {
-    const out = process('contact', contact());
-    expect(out.kind).toBe('ok');
-    if (out.kind === 'ok') expect(out.submission.fields.mobile).toBe('+919876543210');
-  });
-  it('repeats validation', () => {
-    const d = contact();
-    d.set('mobile', '123');
-    const out = process('contact', d);
-    expect(out).toEqual({ kind: 'invalid', errors: { mobile: 'Enter a 10-digit mobile number.' } });
-  });
-  it('treats a filled honeypot or a too-fast submit as spam', () => {
-    const a = contact();
-    a.set('website', 'http://spam');
-    expect(process('contact', a).kind).toBe('spam');
-    const b = contact();
-    const now = Date.now();
-    b.set('_t', String(now - MIN_FILL_MS + 500));
-    expect(process('contact', b, now).kind).toBe('spam');
-  });
-  it('rejects unknown forms', () => expect(process('nope', new FormData()).kind).toBe('not-found'));
-  it('checks uploads on the partnership form', () => {
-    const d = new FormData();
-    for (const [k, v] of Object.entries({ company: 'Co', person: 'P', role: 'R', phone: '9876543210', email: 'a@b.co', bis: 'Yes', consent: 'yes' })) d.set(k, v);
-    d.append('categories', 'Footwear');
-    d.append('catalogue', new File(['x'], 'list.exe'));
-    expect(process('partnership', d)).toEqual({ kind: 'invalid', errors: { catalogue: 'Use PDF, JPG, PNG or XLSX files.' } });
+  it('puts enquiry-list products first, as in "Send list on WhatsApp"', () => {
+    const values: Record<string, string[]> = { products: ['ANC earbuds', 'Dash cam'], name: ['Asha'], shop: ['S'], mobile: ['9876543210'] };
+    const msg = whatsappMessage(forms['enquiry-list'], (n) => values[n] ?? [], (n) => n);
+    expect(msg.startsWith('Hello TenSky, please share prices for:\n- ANC earbuds\n- Dash cam\n\nname: Asha')).toBe(true);
   });
 });

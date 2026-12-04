@@ -97,9 +97,8 @@ const c = site.contact;
       </div>
       <FormShell
         id={F}
-        multipart
         submitLabel="Send partnership enquiry"
-        successTitle="Enquiry received"
+        successTitle="Almost done"
         successText="Thanks. We will review your products and compliance details and get back to you."
         resetLabel="Send another"
       >
@@ -111,16 +110,7 @@ const c = site.contact;
         <Field form={F} name="credit" label="Typical credit days offered" optional inputmode="numeric" maxlength={3} placeholder="Number of days" />
         <ChoiceGroup form={F} name="categories" legend="Categories you supply" options={brandCategories} />
         <Field form={F} name="links" label="Product links" optional type="url" inputmode="url" placeholder="Website or catalogue link" />
-        <div class="field" data-field="catalogue">
-          <label for={`${F}-catalogue`}>Catalogue upload<span class="opt"> (optional)</span></label>
-          <input
-            type="file" id={`${F}-catalogue`} name="catalogue" multiple
-            accept=".pdf,.jpg,.jpeg,.png,.xlsx,application/pdf,image/jpeg,image/png,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            aria-describedby={`${F}-catalogue-h ${F}-catalogue-e`}
-          />
-          <p class="help" id={`${F}-catalogue-h`}>PDF, JPG, PNG or XLSX, up to 5 files of 10 MB each.</p>
-          <p class="error" id={`${F}-catalogue-e`} data-error hidden></p>
-        </div>
+        <p class="field field--wide help upload-note">Catalogues and certificates (PDF, JPG, PNG or XLSX): attach them in WhatsApp after you send this, or email them to {c.email}.</p>
         <Field form={F} name="moq" label="Minimum order quantity (MOQ)" optional placeholder="For example, units per SKU" />
         <ChoiceGroup form={F} name="bis" legend="BIS / certification status" type="radio" options={bisOptions} columns={3} />
         <Field form={F} name="message" label="Message" optional as="textarea" placeholder="Tell us what you make and where you supply today." wide />

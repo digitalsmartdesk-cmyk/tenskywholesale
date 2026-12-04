@@ -3,11 +3,10 @@
  * - a field is checked when it loses focus (only if it has a value), all fields on submit;
  * - a failed submit shows "Please fix the highlighted fields." plus a message under each field;
  * - on success the panel replaces the form.
- * Without JavaScript the forms still post to the server, which repeats every check.
+ * - a valid form opens WhatsApp with the details filled in (no server yet).
  */
-import { forms, isFormId, validateField, validateFiles, SUMMARY_MSG, type FormDef } from '../lib/forms';
-
-const NETWORK_MSG = 'We could not send this. Check your connection and try again, or WhatsApp us.';
+import { forms, isFormId, validateField, whatsappMessage, SUMMARY_MSG, type FormDef } from '../lib/forms';
+import { whatsappHref } from '../config/site';
 
 function valuesOf(form: HTMLFormElement, name: string): string[] {
   const els = Array.from(form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`));
@@ -32,10 +31,14 @@ function setError(form: HTMLFormElement, name: string, message: string) {
   });
 }
 
-function fileError(form: HTMLFormElement, def: FormDef): string {
-  if (!def.files) return '';
-  const input = form.querySelector<HTMLInputElement>(`input[type="file"][name="${def.files}"]`);
-  return input?.files ? validateFiles(Array.from(input.files)) : '';
+/** Visible label of a field, without "(optional)". */
+function labelOf(form: HTMLFormElement, name: string): string {
+  const wrap = form.querySelector(`[data-field="${name}"]`);
+  const el = wrap?.querySelector('legend, label');
+  if (!el) return name;
+  const copy = el.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('.opt, input').forEach((n) => n.remove());
+  return (copy.textContent ?? name).replace(/\s+/g, ' ').trim();
 }
 
 function checkAll(form: HTMLFormElement, def: FormDef): boolean {
@@ -43,11 +46,6 @@ function checkAll(form: HTMLFormElement, def: FormDef): boolean {
   for (const rule of def.fields) {
     const err = validateField(rule, valuesOf(form, rule.name));
     setError(form, rule.name, err);
-    if (err) ok = false;
-  }
-  if (def.files) {
-    const err = fileError(form, def);
-    setError(form, def.files, err);
     if (err) ok = false;
   }
   return ok;
@@ -81,14 +79,7 @@ function initForm(form: HTMLFormElement) {
   const byName = new Map(def.fields.map((f) => [f.name, f]));
   let tried = false;
 
-  const stamp = form.querySelector<HTMLInputElement>('input[name="_t"]');
-  if (stamp) stamp.value = String(Date.now());
-
   const recheck = (name: string, onBlur: boolean) => {
-    if (def.files && name === def.files) {
-      setError(form, name, fileError(form, def));
-      return;
-    }
     const rule = byName.get(name);
     if (!rule) return;
     const values = valuesOf(form, name);
@@ -108,15 +99,14 @@ function initForm(form: HTMLFormElement) {
   });
   form.addEventListener('change', (e) => {
     const el = e.target as HTMLInputElement;
-    if (el.name) recheck(el.name, el.type !== 'checkbox' && el.type !== 'radio' && el.type !== 'file');
-    if (el.type === 'file') recheck(el.name, true);
+    if (el.name) recheck(el.name, el.type !== 'checkbox' && el.type !== 'radio');
   });
   form.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
     if (el.name && form.querySelector(`[data-field="${el.name}"].is-invalid`)) recheck(el.name, false);
   });
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     tried = true;
     if (!checkAll(form, def)) {
@@ -125,28 +115,12 @@ function initForm(form: HTMLFormElement) {
       return;
     }
     showSummary(form, '');
-    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    const label = button?.textContent ?? '';
-    if (button) { button.disabled = true; button.textContent = 'Sending…'; }
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        showSuccess(form);
-        return;
-      }
-      if (data.errors && typeof data.errors === 'object') {
-        for (const [name, msg] of Object.entries(data.errors)) setError(form, name, String(msg));
-        showSummary(form, SUMMARY_MSG);
-        focusFirstInvalid(form);
-      } else {
-        showSummary(form, data.message || NETWORK_MSG);
-      }
-    } catch {
-      showSummary(form, NETWORK_MSG);
-    } finally {
-      if (button) { button.disabled = false; button.textContent = label; }
-    }
+    const href = whatsappHref(whatsappMessage(def, (n) => valuesOf(form, n), (n) => labelOf(form, n)));
+    // Opened straight from the click, so pop-up blockers allow it.
+    window.open(href, '_blank', 'noopener');
+    const retry = form.parentElement?.querySelector<HTMLAnchorElement>('[data-wa-retry]');
+    if (retry) retry.href = href;
+    showSuccess(form);
   });
 
   const panel = form.parentElement?.querySelector<HTMLElement>('[data-form-success]');
@@ -156,7 +130,6 @@ function initForm(form: HTMLFormElement) {
     tried = false;
     form.querySelectorAll('[data-field]').forEach((w) => setError(form, (w as HTMLElement).dataset.field!, ''));
     showSummary(form, '');
-    if (stamp) stamp.value = String(Date.now());
     panel.hidden = true;
     form.hidden = false;
     form.querySelector<HTMLElement>('input:not([type="hidden"]), select, textarea')?.focus();

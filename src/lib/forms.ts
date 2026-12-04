@@ -1,16 +1,13 @@
 /**
  * Form definitions and validation, shared by the browser and the server.
  * Rules and messages come from handoff/docs/forms.md and the reference pages.
- * The server repeats every check (src/pages/api/forms/[form].ts).
+ * There is no server yet: a valid form opens WhatsApp with the details
+ * pre-filled (see whatsappMessage below), and the person presses send there.
  */
 
 export const MOBILE_MSG = 'Enter a 10-digit mobile number.';
 export const CONSENT_MSG = 'Tick the box so we can contact you.';
 export const SUMMARY_MSG = 'Please fix the highlighted fields.';
-
-export const MAX_FILES = 5;
-export const MAX_FILE_BYTES = 10 * 1024 * 1024;
-export const FILE_TYPES = /\.(pdf|jpe?g|png|xlsx)$/i;
 
 /** Removes spaces, hyphens and a leading +91, 91 (when 10 digits follow) or 0. */
 export function normaliseMobile(value: string): string {
@@ -38,11 +35,11 @@ export interface FieldRule {
 
 export interface FormDef {
   id: FormId;
-  /** Human name, used in notification subjects. */
+  /** Human name of the form. */
   title: string;
+  /** First line of the WhatsApp message. */
+  intro: string;
   fields: FieldRule[];
-  /** Accepts a file upload on this field. */
-  files?: string;
 }
 
 export const retailerCategories = ['Hosiery & Intimates', 'Footwear', 'Mobile Accessories', 'Car Accessories'] as const;
@@ -66,6 +63,7 @@ export const forms = {
   'trade-account': {
     id: 'trade-account',
     title: 'Trade account request',
+    intro: 'Hello TenSky, I would like to open a trade account.',
     fields: [
       { name: 'shop', required: 'Enter your shop name.' },
       { name: 'owner', required: 'Enter the owner name.' },
@@ -81,7 +79,7 @@ export const forms = {
   partnership: {
     id: 'partnership',
     title: 'Partnership enquiry',
-    files: 'catalogue',
+    intro: 'Hello TenSky, I would like to discuss supplying you (partnership enquiry).',
     fields: [
       { name: 'company', required: 'Enter your company name.' },
       { name: 'person', required: 'Enter a contact person.' },
@@ -100,6 +98,7 @@ export const forms = {
   contact: {
     id: 'contact',
     title: 'Contact enquiry',
+    intro: 'Hello TenSky, I have an enquiry.',
     fields: [
       { name: 'name', required: 'Enter your name.' },
       { name: 'business' },
@@ -112,6 +111,7 @@ export const forms = {
   gifting: {
     id: 'gifting',
     title: 'Bulk gifting enquiry',
+    intro: 'Hello TenSky, I have a bulk gifting enquiry.',
     fields: [
       { name: 'company', required: 'Enter your company name.' },
       { name: 'name', required: 'Enter a contact name.' },
@@ -129,6 +129,7 @@ export const forms = {
   'enquiry-list': {
     id: 'enquiry-list',
     title: 'Price enquiry (enquiry list)',
+    intro: 'Hello TenSky, please share prices for:',
     fields: [
       { name: 'products', multi: true, required: 'Add at least one product to your list.', maxLength: 200 },
       { name: 'name', required: 'Enter your name.' },
@@ -162,14 +163,6 @@ export function validateField(rule: FieldRule, values: string[]): string {
   return '';
 }
 
-/** Error message for a set of uploaded files, or ''. */
-export function validateFiles(files: { name: string; size: number }[]): string {
-  if (files.length > MAX_FILES) return 'Choose up to 5 files.';
-  if (files.some((f) => f.size > MAX_FILE_BYTES)) return 'Each file must be 10 MB or smaller.';
-  if (files.some((f) => !FILE_TYPES.test(f.name))) return 'Use PDF, JPG, PNG or XLSX files.';
-  return '';
-}
-
 export function validateForm(def: FormDef, get: (name: string) => string[]): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const rule of def.fields) {
@@ -177,4 +170,28 @@ export function validateForm(def: FormDef, get: (name: string) => string[]): Rec
     if (err) errors[rule.name] = err;
   }
   return errors;
+}
+
+/**
+ * The WhatsApp message for a filled-in form: the intro line, then one
+ * "Label: value" line per filled field. `label` gives each field's visible label.
+ * The enquiry list puts its products first, as a list, like "Send list on WhatsApp".
+ */
+export function whatsappMessage(def: FormDef, get: (name: string) => string[], label: (name: string) => string): string {
+  const lines = [def.intro];
+  const rest: string[] = [];
+  for (const rule of def.fields) {
+    if (rule.name === 'consent') continue;
+    const values = get(rule.name).map((v) => v.trim()).filter(Boolean);
+    if (!values.length) continue;
+    if (def.id === 'enquiry-list' && rule.name === 'products') {
+      lines.push(...values.map((v) => `- ${v}`));
+      continue;
+    }
+    let value = values.join(', ');
+    if (/^(mobile|phone)$/.test(rule.name)) value = normaliseMobile(value);
+    if (rule.name === 'gstin') value = value.toUpperCase();
+    rest.push(`${label(rule.name)}: ${value}`);
+  }
+  return [...lines, '', ...rest].join('\n').trim();
 }
