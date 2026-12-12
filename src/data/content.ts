@@ -6,6 +6,7 @@ import type { IconName } from '../components/icons';
 import { site } from '../config/site';
 
 export const nav = [
+  { href: '/shop', label: 'Shop' },
   { href: '/categories', label: 'Categories' },
   { href: '/for-retailers', label: 'For Retailers' },
   { href: '/for-brands', label: 'For Brands' },
@@ -16,6 +17,7 @@ export const nav = [
 ];
 
 export const footerLinks = [
+  { href: '/shop', label: 'Shop' },
   { href: '/for-retailers', label: 'For Retailers' },
   { href: '/for-brands', label: 'For Brands' },
   { href: '/quality', label: 'Quality & Compliance' },
