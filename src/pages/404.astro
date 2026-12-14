@@ -1,21 +1,62 @@
 ---
+// Minimal 404: the store is a single page (see index.astro), so there is
+// nowhere else on the site to send a lost visitor except back to it.
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import { getImage } from 'astro:assets';
 import { url } from '../lib/url';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import { whatsappHref } from '../config/site';
+import icon from '../assets/brand/tensky-icon.png';
+import { site } from '../config/site';
+
+const title = 'Page not found';
+const favicon32 = await getImage({ src: icon, width: 32, format: 'png' });
 ---
-<BaseLayout title="Page not found" description="This page does not exist." index={false}>
-  <PageHero title="Page not found" lead="The page you asked for is not here. It may have moved, or the link may be wrong.">
-    <Fragment slot="actions">
-      <a class="btn btn--primary" href={url('/')}>Go to the home page</a>
-      <a class="btn btn--secondary" href={whatsappHref()} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp us</a>
-    </Fragment>
-  </PageHero>
-  <section class="section section--white">
-    <div class="container">
-      <h2 class="title-section">Looking for products?</h2>
-      <p class="lead" style="margin-top:12px"><a href={url('/categories')}>Browse our categories</a> or <a href={url('/contact')}>contact us</a>.</p>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {site.name}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#03080D" />
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon32.src} />
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>The page you asked for is not here. It may have moved, or the link may be wrong.</p>
+      <a class="btn" href={url('/')}>Go to the shop</a>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FAF9F6;
+    color: #151A21;
+    font-family: 'Inter', Helvetica, Arial, sans-serif;
+  }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  h1 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.02em; }
+  p { margin: 0; font-size: 16px; line-height: 1.6; color: #4A5360; }
+  .btn {
+    margin-top: 8px; min-height: 52px; padding: 0 30px; border-radius: 12px; display: inline-flex; align-items: center;
+    background: linear-gradient(135deg, #FCE38A 0%, #EDAE30 55%, #D99A26 100%); color: #151A21; font-size: 15px; font-weight: 700;
+    text-decoration: none;
+  }
+</style>
