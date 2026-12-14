@@ -77,7 +77,7 @@ export default function CheckoutPage({ form, onField, tried, pay, onSetPay, line
           ))}
           <div className="tsk-summary-divider" />
           <div className="tsk-summary-total"><span>Total</span><span>{formatINR(total)}</span></div>
-          {formHasError && <span className="tsk-field-err">Fill in the required fields.</span>}
+          {formHasError && <span className="tsk-form-err">Fill in the required fields.</span>}
           <button type="button" onClick={onPlaceOrder} className="tsk-gold-btn tsk-place-order-btn">Place order</button>
           <button type="button" onClick={onGoCart} className="tsk-backtocart-link">Back to cart</button>
         </div>

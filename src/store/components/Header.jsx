@@ -1,7 +1,7 @@
 import React from 'react';
 import { url } from '../../lib/url';
 
-export default function Header({ tabs, q, onSearch, cartCount, onGoShop, onGoCart }) {
+export default function Header({ q, onSearch, cartCount, onGoShop, onGoCart }) {
   return (
     <header className="tsk-header">
       <div className="tsk-header-top">
@@ -29,20 +29,6 @@ export default function Header({ tabs, q, onSearch, cartCount, onGoShop, onGoCar
           </svg>
           Cart <span className="tsk-cart-badge">{cartCount}</span>
         </button>
-      </div>
-      <div role="tablist" className="tsk-tabs">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={t.active}
-            onClick={t.select}
-            className={'tsk-tab' + (t.active ? ' is-active' : '')}
-          >
-            {t.label} <span className="tsk-tab-count">{t.count}</span>
-          </button>
-        ))}
       </div>
     </header>
   );

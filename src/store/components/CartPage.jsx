@@ -21,7 +21,7 @@ export default function CartPage({ lines, lineCount, unitCount, total, onGoShop,
               const cat = categoryByKey(l.product.category);
               return (
                 <div key={l.product.id} className="tsk-cart-line">
-                  <div className="tsk-cart-line-img" style={{ background: l.product.tint }}>
+                  <div className="tsk-cart-line-img">
                     {l.product.image ? (
                       <img src={url(l.product.image)} alt="" />
                     ) : (

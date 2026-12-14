@@ -5,7 +5,8 @@ import { categoryByKey } from '../products.js';
 
 export default function ShopPage({
   showMosaic,
-  categories,
+  showChips,
+  tiles,
   onPickCategory,
   onSelectChip,
   chips,
@@ -24,9 +25,9 @@ export default function ShopPage({
 }) {
   return (
     <main className="tsk-shop">
-      {showMosaic && <Mosaic categories={categories} onPickCategory={onPickCategory} />}
+      {showMosaic && <Mosaic tiles={tiles} onPickCategory={onPickCategory} />}
       <div className="tsk-chip-row">
-        {chips.map((c) => (
+        {showChips && chips.map((c) => (
           <button
             key={c.key}
             type="button"

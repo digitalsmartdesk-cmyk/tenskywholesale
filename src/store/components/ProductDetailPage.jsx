@@ -11,7 +11,7 @@ export default function ProductDetailPage({ product, categoryName, sets, flash, 
     <section className="tsk-product">
       <button type="button" onClick={onGoShop} className="tsk-back-link">← Back to products</button>
       <div className="tsk-product-grid">
-        <div className="tsk-product-imgwrap" style={{ background: product.tint }}>
+        <div className="tsk-product-imgwrap">
           <div className="tsk-product-imgwell">
             {product.image ? (
               <img src={url(product.image)} alt={product.name} />
@@ -22,7 +22,7 @@ export default function ProductDetailPage({ product, categoryName, sets, flash, 
         </div>
         <div className="tsk-product-info">
           <div className="tsk-product-head">
-            <span className="tsk-product-catpill" style={{ background: product.tint }}>{categoryName}</span>
+            <span className="tsk-product-eyebrow">{categoryName}</span>
             <h1 className="tsk-product-name">{product.name}</h1>
             <span className="tsk-product-price">{formatINR(product.price)} / {product.unit}</span>
             {product.mrp ? (

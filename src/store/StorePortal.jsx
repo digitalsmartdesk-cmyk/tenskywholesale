@@ -14,6 +14,7 @@ import {
   formatINR,
 } from './products.js';
 import Header from './components/Header.jsx';
+import TabsNav from './components/TabsNav.jsx';
 import ShopPage from './components/ShopPage.jsx';
 import ProductDetailPage from './components/ProductDetailPage.jsx';
 import CartPage from './components/CartPage.jsx';
@@ -131,6 +132,17 @@ export default function StorePortal() {
     label: c.label,
     active: cat === c.key,
   }));
+  const showChips = eff !== 'home';
+
+  const tiles = CATEGORIES.map((c) => ({
+    key: c.key,
+    name: c.name,
+    count: PRODUCTS.filter((p) => p.category === c.key).length + ' products',
+    tint: c.tint,
+    ink: c.ink,
+    image: c.image,
+    initial: c.name.charAt(0),
+  }));
 
   const heading = cat !== 'All' ? categoryByKey(cat).name
     : ql ? 'Search results'
@@ -152,17 +164,18 @@ export default function StorePortal() {
   return (
     <div className="tsk-root">
       <Header
-        tabs={tabs}
         q={q}
         onSearch={(v) => { setQ(v); setView('shop'); }}
         cartCount={cartIds.length}
         onGoShop={goShop}
         onGoCart={goCart}
       />
+      <TabsNav tabs={tabs} />
       {view === 'shop' && (
         <ShopPage
           showMosaic={eff === 'home'}
-          categories={CATEGORIES}
+          showChips={showChips}
+          tiles={tiles}
           onPickCategory={pickCat}
           onSelectChip={setCat}
           chips={chips}

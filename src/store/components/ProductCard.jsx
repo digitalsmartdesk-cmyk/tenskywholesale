@@ -5,7 +5,7 @@ import { url } from '../../lib/url';
 export default function ProductCard({ product, categoryShort, qty, onOpen, onAdd }) {
   const added = qty > 0;
   return (
-    <article className="tsk-card" style={{ background: product.tint }}>
+    <article className="tsk-card">
       <button type="button" onClick={onOpen} aria-label={`View ${product.name}`} className="tsk-card-img">
         {product.image ? (
           <img src={url(product.image)} alt={product.name} loading="lazy" />
