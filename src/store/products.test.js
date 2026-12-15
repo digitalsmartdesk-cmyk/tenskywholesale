@@ -7,8 +7,8 @@ import {
 
 describe('tab counts match the handoff', () => {
   const counts = {
-    home: 24, gadgets: 9, fashion: 10, appl: 28,
-    homeliving: 40, beauty: 18, office: 13, all: 118,
+    home: 24, gadgets: 9, fashion: 10, appl: 22,
+    homeliving: 29, beauty: 18, office: 12, all: 100,
   };
   for (const [key, expected] of Object.entries(counts)) {
     it(`${key} has ${expected} products`, () => {
@@ -16,7 +16,7 @@ describe('tab counts match the handoff', () => {
       expect(n).toBe(expected);
     });
   }
-  it('has 118 products total', () => expect(PRODUCTS.length).toBe(118));
+  it('has 100 products total', () => expect(PRODUCTS.length).toBe(100));
   it('has 8 tabs', () => expect(TABS.length).toBe(8));
 });
 
@@ -42,12 +42,12 @@ describe('whole-set business rules', () => {
 
   it('computes retailer margin only when MRP is known', () => {
     expect(marginPct(productById('t-shapewear'))).toBeNull();
-    expect(marginPct(productById('h1'))).toBe(Math.round(((3400 - 599) / 3400) * 100));
+    expect(marginPct(productById('h1'))).toBe(Math.round(((3499 - 899) / 3499) * 100));
   });
 
   it('sums cart total and units with no discount tiers', () => {
     const { total, units, lineCount } = summariseCart({ 't-shapewear': 6, h1: 1 });
-    expect(total).toBe(349 * 6 + 599 * 1);
+    expect(total).toBe(349 * 6 + 899 * 1);
     expect(units).toBe(7);
     expect(lineCount).toBe(2);
   });

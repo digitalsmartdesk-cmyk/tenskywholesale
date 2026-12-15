@@ -1,7 +1,7 @@
 import React from 'react';
 import Mosaic from './Mosaic.jsx';
 import ProductCard from './ProductCard.jsx';
-import { categoryByKey } from '../products.js';
+import { categoryByKey, PRODUCTS } from '../products.js';
 
 export default function ShopPage({
   showMosaic,
@@ -66,7 +66,7 @@ export default function ShopPage({
       {isEmpty && <p className="tsk-empty">No products match &ldquo;{q}&rdquo;.</p>}
       {showSeeAll && (
         <div className="tsk-seeall-row">
-          <button type="button" onClick={onSeeAll} className="tsk-seeall">See all 118 products</button>
+          <button type="button" onClick={onSeeAll} className="tsk-seeall">See all {PRODUCTS.length} products</button>
         </div>
       )}
     </main>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { url } from '../../lib/url';
+import { PRODUCTS } from '../products';
 
 export default function Header({ q, onSearch, cartCount, onGoShop, onGoCart }) {
   return (
@@ -17,7 +18,7 @@ export default function Header({ q, onSearch, cartCount, onGoShop, onGoCart }) {
             type="text"
             value={q}
             onChange={(e) => onSearch(e.target.value)}
-            placeholder="Search 118 products"
+            placeholder={`Search ${PRODUCTS.length} products`}
             aria-label="Search products"
           />
         </label>
